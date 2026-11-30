@@ -11,13 +11,19 @@
     <loc>http://localhost:1313/writeups/overthewire/</loc>
     <lastmod>2026-09-14T19:50:32+02:00</lastmod>
   </url><url>
+    <loc>http://localhost:1313/writeups/thm/braindance/</loc>
+    <lastmod>2026-11-26T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>http://localhost:1313/</loc>
+    <lastmod>2026-11-26T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>http://localhost:1313/writeups/overthewire/bandit/bandit/</loc>
+    <lastmod>2026-10-27T00:00:00+00:00</lastmod>
+  </url><url>
     <loc>http://localhost:1313/writeups/htb/maquina1-copy/</loc>
     <lastmod>2026-09-20T10:00:00+02:00</lastmod>
   </url><url>
     <loc>http://localhost:1313/writeups/htb/maquina1/</loc>
-    <lastmod>2026-09-20T10:00:00+02:00</lastmod>
-  </url><url>
-    <loc>http://localhost:1313/</loc>
     <lastmod>2026-09-20T10:00:00+02:00</lastmod>
   </url><url>
     <loc>http://localhost:1313/tags/privesc/</loc>

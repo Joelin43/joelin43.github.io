@@ -12,14 +12,14 @@
     </header>
 
     <div class="wu-platform-grid">
-      {{ range .Sections.ByWeight }}
+    {{ range .Sections.ByWeight }}
       {{ $count := len .RegularPagesRecursive }}
-      <a href="{{ .RelPermalink }}" class="wu-platform" style="--wu-color: {{ .Params.color | default "var(--color-accent)" | safeCSS }};">
+      <a href="{{ .RelPermalink }}" class="wu-platform" style='--wu-color: {{ .Params.color | default "var(--color-accent)" | safeCSS }};'>
         <i class="{{ .Params.icon | default "fa-solid fa-flag-checkered" }} wu-platform-icon"></i>
         <h2 class="wu-platform-title">{{ .Title }}</h2>
         <span class="card-tag-pill">{{ $count }} {{ if eq $count 1 }}writeup{{ else }}writeups{{ end }}</span>
       </a>
-      {{ end }}
+    {{ end }}
     </div>
 
 {{ else }}

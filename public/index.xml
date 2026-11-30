@@ -10,9 +10,23 @@
 		
 		
 		
-			<lastBuildDate>Sun, 20 Sep 2026 10:00:00 +0200</lastBuildDate>
+			<lastBuildDate>Thu, 26 Nov 2026 00:00:00 +0000</lastBuildDate>
 		
 			<atom:link href="http://localhost:1313/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>Braindance</title>
+				<link>http://localhost:1313/writeups/thm/braindance/</link>
+				<pubDate>Thu, 26 Nov 2026 00:00:00 +0000</pubDate>
+				<guid>http://localhost:1313/writeups/thm/braindance/</guid>
+				<description>&lt;h1 id=&#34;objective&#34;&gt;&#xA;  &lt;a href=&#34;#objective&#34; class=&#34;md-heading-anchor&#34;&gt;&#xA;    Objective&#xA;  &lt;/a&gt;&#xA;&lt;/h1&gt;&#xA;&lt;p&gt;Braindance is an easy Linux machine focused on web enumeration, source code analysis, and the exposure of sensitive information through an API.&lt;/p&gt;&#xA;&lt;p&gt;Privilege escalation is achieved by exploiting an insecure sudo permissions configuration.&lt;/p&gt;&#xA;&lt;h2 id=&#34;skills&#34;&gt;&#xA;  &lt;a href=&#34;#skills&#34; class=&#34;md-heading-anchor&#34;&gt;&#xA;    Skills&#xA;  &lt;/a&gt;&#xA;&lt;/h2&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;Port enumeration.&lt;/li&gt;&#xA;&lt;li&gt;Web enumeration.&lt;/li&gt;&#xA;&lt;li&gt;JavaScript code analysis.&lt;/li&gt;&#xA;&lt;li&gt;API endpoint enumeration.&lt;/li&gt;&#xA;&lt;li&gt;Credential exposure.&lt;/li&gt;&#xA;&lt;li&gt;Privilege escalation through sudo.&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;hr&gt;&#xA;&lt;h1 id=&#34;1-reconnaissance&#34;&gt;&#xA;  &lt;a href=&#34;#1-reconnaissance&#34; class=&#34;md-heading-anchor&#34;&gt;&#xA;    1. Reconnaissance&#xA;  &lt;/a&gt;&#xA;&lt;/h1&gt;&#xA;&lt;h2 id=&#34;port-scanning&#34;&gt;&#xA;  &lt;a href=&#34;#port-scanning&#34; class=&#34;md-heading-anchor&#34;&gt;&#xA;    Port scanning&#xA;  &lt;/a&gt;&#xA;&lt;/h2&gt;&#xA;&lt;p&gt;We start by performing an Nmap scan to identify the open ports on the machine.&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>Bandit</title>
+				<link>http://localhost:1313/writeups/overthewire/bandit/bandit/</link>
+				<pubDate>Tue, 27 Oct 2026 00:00:00 +0000</pubDate>
+				<guid>http://localhost:1313/writeups/overthewire/bandit/bandit/</guid>
+				<description>&lt;p&gt;&lt;a&#xA;  href=&#34;https://overthewire.org/wargames/bandit/&#34;&#xA;  target=&#34;_blank&#34; rel=&#34;noopener&#34;&#xA;  class=&#34;md-link&#34;&#xA;&gt;&#xA;  Bandit&#xA;&lt;/a&gt;&#xA; is a beginner-friendly wargame from OverTheWire that teaches the Linux command line and some basic security concepts, one SSH login at a time. This writeup covers levels 0 to 33.&lt;/p&gt;&#xA;&lt;p&gt;The passwords are redacted on purpose (&lt;code&gt;[REDACTED]&lt;/code&gt;): the commands and the reasoning are all here, but the solutions are not handed out.&lt;/p&gt;&#xA;&lt;h2 id=&#34;level-0&#34;&gt;&#xA;  &lt;a href=&#34;#level-0&#34; class=&#34;md-heading-anchor&#34;&gt;&#xA;    Level 0&#xA;  &lt;/a&gt;&#xA;&lt;/h2&gt;&#xA;&lt;p&gt;The goal of this level is for you to log into the game using SSH.&lt;/p&gt;</description>
+			</item>
 			<item>
 				<title>Cap</title>
 				<link>http://localhost:1313/writeups/htb/maquina1-copy/</link>

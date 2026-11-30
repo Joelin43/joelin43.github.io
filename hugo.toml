@@ -58,7 +58,7 @@ theme = "minimal-black"
     showLatestPosts = true
     featuredProjectsLimit = 3
     latestPostsLimit = 3
-    projectsTitle = "Selected Work"
+    projectsTitle = "Proyects"
     projectsSubtitle = ""
     blogTitle = "Latest Writing"
     blogSubtitle = ""
@@ -125,17 +125,17 @@ theme = "minimal-black"
       label = "Main Interest"
 
     # Skills/Tech Stack badges with icons
-    [[params.about.alt.skills]]
-      label = "JavaScript"
-      icon = "devicon-javascript-plain"
+    #[[params.about.alt.skills]]
+    #  label = "JavaScript"
+    #  icon = "devicon-javascript-plain"
 
-    [[params.about.alt.skills]]
-      label = "Python"
-      icon = "devicon-python-plain"
+    #[[params.about.alt.skills]]
+    #  label = "Python"
+    #  icon = "devicon-python-plain"
 
-    [[params.about.alt.skills]]
-      label = "Docker"
-      icon = "devicon-docker-plain"
+    #[[params.about.alt.skills]]
+    #  label = "Docker"
+    #  icon = "devicon-docker-plain"
 
   # Hero Section Configuration
   [params.hero]
