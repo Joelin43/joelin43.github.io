@@ -29,7 +29,7 @@
             {{ $p.Title }}
           </h3>
           {{ with $difficulty }}
-          <span class="wu-diff-badge">{{ . }}</span>
+          <span class="wu-diff-badge">{{ or (i18n (printf "difficulty_%s" (lower .))) . }}</span>
           {{ end }}
         </div>
 
@@ -41,7 +41,7 @@
           </span>
           {{ end }}
           {{ with $p.Date }}
-          <span>{{ .Format "02 Jan 2006" }}</span>
+          <span>{{ time.Format "2 Jan 2006" . }}</span>
           {{ end }}
           {{ with $points }}
           <span>{{ . }} pts</span>
@@ -52,6 +52,12 @@
 
     {{ with $p.Params.description }}
     <p class="mt-2 text-xs text-muted">{{ . }}</p>
+    {{ end }}
+
+    {{ with $p.Params.contentlanguage }}
+      {{ if ne . $p.Language.Lang }}
+        <p class="mt-2 text-xs text-muted">{{ i18n "originalEnglish" }}</p>
+      {{ end }}
     {{ end }}
 
     {{ with $p.Params.tags }}

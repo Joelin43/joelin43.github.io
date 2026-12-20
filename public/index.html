@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"
+<html lang="es"
   data-cb-collapse-enabled=""
   data-cb-collapse-default=""
   data-cb-collapse-lines=""
@@ -12,6 +12,15 @@
 <title>Joel Rovira | IT &amp; Cybersecurity | Joel Rovira | IT &amp; Cybersecurity</title>
 
 <meta name="description" content="Estudiante de ASIR aprendiendo ciberseguridad" />
+
+
+
+  <link rel="canonical" href="http://localhost:1313/" />
+  
+    <link rel="alternate" hreflang="es" href="http://localhost:1313/" />
+  
+    <link rel="alternate" hreflang="en" href="http://localhost:1313/en/" />
+  
 
 
 
@@ -111,7 +120,7 @@
 </head>
   <body class="min-h-screen bg-bg text-text antialiased">
     <div class="flex min-h-screen flex-col">
-      <header class="pt-6">
+      <header class="pt-6 site-header">
   <div class="mx-auto max-w-7xl px-4 sm:px-6">
     
     <div class="nav-shell">
@@ -142,7 +151,7 @@
                 
                   <i class="fa-solid fa-house text-[0.75rem]"></i>
                 
-                <span>Home</span>
+                <span>Inicio</span>
               </a>
               <a
                 href="/about/"
@@ -151,7 +160,7 @@
                 
                   <i class="fa-regular fa-user text-[0.75rem]"></i>
                 
-                <span>About</span>
+                <span>Sobre mí</span>
               </a>
               <a
                 href="/projects/"
@@ -160,7 +169,7 @@
                 
                   <i class="fa-regular fa-folder-open text-[0.75rem]"></i>
                 
-                <span>Projects</span>
+                <span>Proyectos</span>
               </a>
               <a
                 href="/writeups/"
@@ -169,15 +178,29 @@
                 
                   <i class="fa-solid fa-flask text-[0.75rem]"></i>
                 
-                <span>Write Up&#39;s</span>
+                <span>Writeups</span>
               </a>
           </nav>
+
+          <details class="language-switcher" data-language-switcher>
+  <summary class="language-switcher-trigger" aria-label="Seleccionar idioma: Castellano">
+    <i class="fa-solid fa-globe" aria-hidden="true"></i>
+    <span>ES</span>
+    <i class="fa-solid fa-chevron-down language-switcher-chevron" aria-hidden="true"></i>
+  </summary>
+  <ul class="language-switcher-menu" aria-label="Seleccionar idioma"><li><span class="language-switcher-option language-switcher-current" lang="es" aria-current="true">
+            <span>Castellano</span>
+            <i class="fa-solid fa-check" aria-hidden="true"></i>
+          </span></li><li><a class="language-switcher-option" href="/en/" lang="en" hreflang="en" title="English">
+            <span>English</span>
+          </a></li></ul>
+</details>
 
           
           <button
   type="button"
   class="theme-toggle"
-  aria-label="Toggle dark mode"
+  aria-label="Cambiar tema claro u oscuro"
   data-theme-toggle
 >
   <span data-theme-icon-light style="display: none">
@@ -221,10 +244,10 @@
           <button
             type="button"
             class="ml-1 inline-flex items-center justify-center rounded-full border border-border bg-bg p-2 text-muted shadow-sm hover:text-accent md:hidden"
-            aria-label="Toggle navigation"
+            aria-label="Mostrar u ocultar navegación"
             data-mobile-nav-toggle
           >
-            <span class="sr-only">Open navigation</span>
+            <span class="sr-only">Abrir navegación</span>
             <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 24 24" fill="none"
                  stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
               <line x1="4" y1="6" x2="20" y2="6" />
@@ -248,33 +271,34 @@
           
             <i class="fa-solid fa-house text-[0.8rem]"></i>
           
-          <span>Home</span>
+          <span>Inicio</span>
         </a>
       
         <a href="/about/" class="flex items-center gap-2 py-1.5">
           
             <i class="fa-regular fa-user text-[0.8rem]"></i>
           
-          <span>About</span>
+          <span>Sobre mí</span>
         </a>
       
         <a href="/projects/" class="flex items-center gap-2 py-1.5">
           
             <i class="fa-regular fa-folder-open text-[0.8rem]"></i>
           
-          <span>Projects</span>
+          <span>Proyectos</span>
         </a>
       
         <a href="/writeups/" class="flex items-center gap-2 py-1.5">
           
             <i class="fa-solid fa-flask text-[0.8rem]"></i>
           
-          <span>Write Up&#39;s</span>
+          <span>Writeups</span>
         </a>
       
     </nav>
   </div>
 </header>
+<script src="/js/language-switcher.js" defer></script>
 
 
       <main class="flex-1">
@@ -290,31 +314,31 @@
     
     <div class="flex flex-wrap items-center gap-4">
       
-        <p class="eyebrow font-medium text-sm text-accent">ASIR Student</p>
+        <p class="eyebrow font-medium text-sm text-accent">Estudiante de ASIR</p>
       
 
       
         <span class="badge-available px-3">
           <span class="h-1.5 w-1.5 rounded-full bg-white/95"></span>
-          <span>Available for work</span>
+          <span>Disponible para trabajar</span>
         </span>
       
     </div>
 
     <div class="space-y-2">
       <h1 class="heading-page text-3xl sm:text-4xl">
-        Hey, I&#39;m Joel Rovira
+        Hola, soy Joel Rovira
       </h1>
       
         <p class="text-sm font-medium text-muted">
-          IT &amp; Cybersecurity Student
+          Estudiante de informática y ciberseguridad
         </p>
       
     </div>
 
     
       <p class="max-w-xl text-sm text-muted">
-        A simple page to present myself and some projects
+        Una página sencilla para presentarme y mostrar algunos de mis proyectos.
       </p>
     
 
@@ -330,7 +354,7 @@
       
         <span class="inline-flex items-center gap-1.5 rounded-full border border-border bg-surface/80 px-3 py-1.5">
           <i class="fa-regular fa-circle-dot text-[0.8rem]"></i>
-          <span>Currently focused on cybersecurity, Linux and networking.</span>
+          <span>Actualmente centrado en ciberseguridad, Linux y redes.</span>
         </span>
       
     </div>
@@ -342,13 +366,13 @@
     <div class="mt-4 flex flex-wrap items-center gap-3">
       
         <a href="/projects/" class="btn-primary">
-          View Projects
+          Ver proyectos
         </a>
       
 
       
         <a href="/writeups/" class="btn-ghost link-underline">
-          Read the WriteUps
+          Leer los writeups
         </a>
       
     </div>
@@ -361,20 +385,20 @@
         
   <div class="space-y-4">
     <div class="space-y-3">
-      <h2 class="heading-section">Quick Facts</h2>
+      <h2 class="heading-section">Sobre mi actualidad</h2>
       <div class="card card-pad text-xs text-muted">
         
-          <p class="mb-2">Right now I&#39;m mainly:</p>
+          <p class="mb-2">Ahora mismo me centro en:</p>
         
 
         
           <ul class="list-disc space-y-1 pl-4">
             
-              <li>Learning cybersecurity and pentesting</li>
+              <li>Aprender ciberseguridad y pentesting</li>
             
-              <li>Building personal projects and labs</li>
+              <li>Crear proyectos personales y laboratorios</li>
             
-              <li>Improving my Linux and networking skills</li>
+              <li>Mejorar mis conocimientos de Linux y redes</li>
             
           </ul>
         
@@ -388,7 +412,7 @@
   <div class="space-y-5 animate-fade-up">
     <div class="space-y-2">
       <h3 class="heading-section text-base">
-        What I Work With
+        Tecnologías con las que trabajo
       </h3>
 
       <div class="tech-strip tech-strip--wide">
@@ -569,7 +593,7 @@
   <div class="space-y-3 animate-fade-up">
     <div class="space-y-1">
       <h2 class="heading-section">
-        Proyects
+        Proyectos
       </h2>
       
     </div>
@@ -606,7 +630,7 @@
 
     
       <p class="mt-2 text-xs text-muted">
-        An automated nmap python script
+        Un script de Python para automatizar Nmap
       </p>
     
 
@@ -640,7 +664,7 @@
         href="/projects/"
         class="btn-primary btn-primary-sm inline-flex items-center gap-2"
       >
-        <span>View all projects</span>
+        <span>Ver todos los proyectos</span>
         <i class="fa-solid fa-arrow-right-long text-[0.8rem]"></i>
       </a>
     </div>
@@ -660,12 +684,11 @@
         
         <div class="space-y-1">
           <p class="footer-small">
-            &copy; 2026 Joel Rovira | IT &amp; Cybersecurity — All rights
-            reserved.
+            &copy; 2026 Joel Rovira | IT &amp; Cybersecurity — Todos los derechos reservados.
           </p>
 
           <p class="footer-small flex flex-wrap items-center gap-1">
-            <span>Built with</span>
+            <span>Creado con</span>
 
             <a
               href="https://gohugo.io/"
@@ -731,7 +754,14 @@
 </footer>
 
     </div>
-    <div class="search-overlay" data-search-overlay>
+    <div class="search-overlay" data-search-overlay
+  data-index-url="/index.json"
+  data-empty-title="Comienza a buscar"
+  data-empty-subtitle="Introduce palabras clave para buscar artículos."
+  data-no-results="No se encontraron resultados"
+  data-no-results-subtitle="Prueba con otros términos o revisa la ortografía."
+  data-untitled="Sin título"
+>
   <div class="search-overlay-backdrop" data-search-close></div>
 
   <div class="search-panel">
@@ -741,7 +771,7 @@
         <input
           type="search"
           class="search-input"
-          placeholder="Search posts..."
+          placeholder="Buscar publicaciones..."
           autocomplete="off"
           data-search-input
         />
@@ -750,7 +780,7 @@
         type="button"
         class="search-close"
         data-search-close
-        aria-label="Close search"
+        aria-label="Cerrar búsqueda"
       >
         <i class="fa-solid fa-xmark text-[0.8rem]"></i>
       </button>
@@ -762,9 +792,9 @@
           <div class="search-empty-icon">
             <i class="fa-solid fa-magnifying-glass text-[1rem]"></i>
           </div>
-          <p class="search-empty-title">Start searching</p>
+          <p class="search-empty-title">Comienza a buscar</p>
           <p class="search-empty-subtitle">
-            Enter keywords to search articles.
+            Introduce palabras clave para buscar artículos.
           </p>
         </div>
       </div>
@@ -772,19 +802,19 @@
       <div class="search-footer-hints">
         <div class="search-hint-key">
           <span>↑↓</span>
-          <span>Navigate</span>
+          <span>Navegar</span>
         </div>
         <div class="search-hint-key">
           <span>↵</span>
-          <span>Select</span>
+          <span>Seleccionar</span>
         </div>
         <div class="search-hint-key">
           <span>ESC</span>
-          <span>Close</span>
+          <span>Cerrar</span>
         </div>
         <div class="search-hint-key search-hint-right">
           <span>Ctrl</span><span>K</span>
-          <span>Shortcut</span>
+          <span>Atajo</span>
         </div>
       </div>
     </div>
@@ -802,7 +832,7 @@
         type="button"
         class="dock-action"
         data-dock-action="search"
-        aria-label="Search"
+        aria-label="Buscar"
         onclick="window.MinimalSearch && window.MinimalSearch.open()"
       >
         <i class="fa-solid fa-magnifying-glass text-[0.7rem]"></i>
@@ -816,7 +846,7 @@
         type="button"
         class="dock-action"
         data-dock-action="top"
-        aria-label="Back to top"
+        aria-label="Volver arriba"
       >
         <i class="fa-solid fa-arrow-up text-[0.7rem]"></i>
       </button>
@@ -826,7 +856,7 @@
     <button
       type="button"
       class="dock-toggle"
-      aria-label="Open quick actions"
+      aria-label="Abrir acciones rápidas"
       data-dock-toggle
     >
       <span class="dock-toggle-dots"></span>

@@ -1,6 +1,6 @@
 +++
 title = 'Bandit'
-description = 'OverTheWire Bandit wargame, levels 0 to 33'
+description = 'Wargame Bandit de OverTheWire, niveles del 0 al 33'
 date = '2026-10-27'
 difficulty = 'Easy'   # Easy | Medium | Hard | Insane
 draft = false
@@ -8,21 +8,21 @@ featured = false
 icon = 'fa-solid fa-ghost'
 +++
 
-[Bandit](https://overthewire.org/wargames/bandit/) is a beginner-friendly wargame from OverTheWire that teaches the Linux command line and some basic security concepts, one SSH login at a time. This writeup covers levels 0 to 33.
+[Bandit](https://overthewire.org/wargames/bandit/) es un wargame de OverTheWire orientado a principiantes que enseña a utilizar la línea de comandos de Linux y algunos conceptos básicos de seguridad, iniciando sesión por SSH en cada nivel. Este writeup abarca los niveles del 0 al 33.
 
-The passwords are redacted on purpose (`[REDACTED]`): the commands and the reasoning are all here, but the solutions are not handed out.
+Las contraseñas se han ocultado intencionadamente (`[REDACTED]`): aquí están todos los comandos y el razonamiento, pero no se entregan las soluciones directamente.
 
-## Level 0
+## Nivel 0
 
-The goal of this level is for you to log into the game using SSH.
+El objetivo de este nivel es iniciar sesión en el juego mediante SSH.
 
-For this level all we have to do is connect to the user **bandit0** using SSH.
+Para este nivel, lo único que tenemos que hacer es conectarnos al usuario **bandit0** mediante SSH.
 
 ```console
 $ ssh bandit0@bandit.labs.overthewire.org -p 2220
 ```
 
-Once we connect it asks for a password, which is **bandit0**.
+Una vez conectados, nos pide una contraseña, que es **bandit0**.
 
 ```console
 bandit0@bandit:~$ ls -la
@@ -35,7 +35,7 @@ drwxr-xr-x 150 root    root    4096 Sep 26 21:56 ..
 -rw-r-----   1 bandit1 bandit0  438 Sep 26 21:52 readme
 ```
 
-We see a **readme** file and read it.
+Vemos un archivo **readme** y leemos su contenido.
 
 ```console
 $ cat readme
@@ -43,9 +43,9 @@ $ cat readme
 [REDACTED]
 ```
 
-## Level 1 → 2
+## Nivel 1 → 2
 
-The goal for this level is to read a file with a **minus sign** for the name.
+El objetivo de este nivel es leer un archivo cuyo nombre es un **signo menos**.
 
 ```console
 bandit1@bandit:~$ ls -la
@@ -58,16 +58,16 @@ drwxr-xr-x 150 root    root    4096 Sep 26 21:56 ..
 -rw-r--r--   1 root    root     807 Feb 13  2026 .profile
 ```
 
-To read it we use `cat` with a path. A bare `cat -` would read from standard input, so we prefix the name with `./`.
+Para leerlo, utilizamos `cat` con una ruta. Si utilizáramos únicamente `cat -`, leería de la entrada estándar, por lo que añadimos el prefijo `./` al nombre.
 
 ```console
 bandit1@bandit:~$ cat ./-
 [REDACTED]
 ```
 
-## Level 2 → 3
+## Nivel 2 → 3
 
-The goal for this level is to read a file whose name contains spaces.
+El objetivo de este nivel es leer un archivo cuyo nombre contiene espacios.
 
 ```console
 bandit2@bandit:~$ ls -la
@@ -80,22 +80,22 @@ drwxr-xr-x 150 root    root    4096 Sep 26 21:56 ..
 -rw-r--r--   1 root    root     807 Feb 13  2026 .profile
 ```
 
-To read a file with spaces in its name we wrap the name in quotes. The `./` prefix is still needed because the name starts with dashes, which `cat` would otherwise treat as options.
+Para leer un archivo con espacios en el nombre, lo ponemos entre comillas. El prefijo `./` sigue siendo necesario porque el nombre comienza con guiones, que de otro modo `cat` interpretaría como opciones.
 
 ```console
 bandit2@bandit:~$ cat "./--spaces in this filename--"
 [REDACTED]
 ```
 
-## Level 3 → 4
+## Nivel 3 → 4
 
-The goal for this level is to find a hidden file in the **inhere** directory.
+El objetivo de este nivel es encontrar un archivo oculto en el directorio **inhere**.
 
 ```console
 bandit3@bandit:~$ cd inhere/
 ```
 
-Hidden files start with a dot. To list them we use the `-a` option of `ls`.
+Los archivos ocultos comienzan por un punto. Para listarlos, utilizamos la opción `-a` de `ls`.
 
 ```console
 bandit3@bandit:~/inhere$ ls -la
@@ -110,9 +110,9 @@ bandit3@bandit:~/inhere$ cat ...Hiding-From-You
 [REDACTED]
 ```
 
-## Level 4 → 5
+## Nivel 4 → 5
 
-The goal for this level is to find the only human-readable file in the **inhere** directory.
+El objetivo de este nivel es encontrar el único archivo legible por una persona en el directorio **inhere**.
 
 ```console
 bandit4@bandit:~$ cd inhere/
@@ -132,9 +132,9 @@ drwxr-xr-x 2 root    root    4096 Sep 26 21:53 .
 drwxr-xr-x 3 root    root    4096 Sep 26 21:53 ..
 ```
 
-The `file` command tells us what type of data a file contains.
+El comando `file` nos indica qué tipo de datos contiene un archivo.
 
-To check all the files at once we use the wildcard `*`. The only one reported as ASCII text is the one that contains the password. Note the `./` prefix again, because the names start with a dash.
+Para comprobar todos los archivos a la vez, utilizamos el comodín `*`. El único que aparece como texto ASCII es el que contiene la contraseña. De nuevo, hay que tener en cuenta el prefijo `./`, ya que los nombres comienzan con un guion.
 
 ```console
 bandit4@bandit:~/inhere$ file ./-file*
@@ -155,24 +155,24 @@ bandit4@bandit:~/inhere$ cat ./-file07
 [REDACTED]
 ```
 
-## Level 5 → 6
+## Nivel 5 → 6
 
-The goal for this level is to find a file somewhere under the **inhere** directory that has all of the following properties:
+El objetivo de este nivel es encontrar un archivo en algún lugar dentro del directorio **inhere** que cumpla todas las siguientes características:
 
-- human-readable
-- 1033 bytes in size
-- not executable
+- Legible por una persona.
+- Tamaño de 1033 bytes.
+- No ejecutable.
 
 ```console
 bandit5@bandit:~/inhere$ ls
 maybehere00  maybehere03  maybehere06  maybehere09  maybehere12  maybehere15  maybehere18  maybehere01  maybehere04  maybehere07  maybehere10  maybehere13  maybehere16  maybehere19  maybehere02  maybehere05  maybehere08  maybehere11  maybehere14  maybehere17
 ```
 
-We can use the `find` command to search with some specific parameters.
+Podemos utilizar el comando `find` para buscar con algunos parámetros específicos.
 
-- `-type f`: only regular files.
-- `-size 1033c`: files of exactly 1033 bytes (the `c` suffix means bytes).
-- `! -executable`: excludes executable files.
+- `-type f`: únicamente archivos regulares.
+- `-size 1033c`: archivos de exactamente 1033 bytes (el sufijo `c` indica bytes).
+- `! -executable`: excluye los archivos ejecutables.
 
 ```console
 bandit5@bandit:~/inhere$ find . -type f -size 1033c ! -executable
@@ -181,21 +181,21 @@ bandit5@bandit:~/inhere$ cat maybehere07/.file2
 [REDACTED]
 ```
 
-## Level 6 → 7
+## Nivel 6 → 7
 
-The goal for this level is to find a file stored **somewhere on the server** that has all of the following properties:
+El objetivo de este nivel es encontrar un archivo almacenado **en algún lugar del servidor** que cumpla todas las siguientes características:
 
-- owned by user bandit7
-- owned by group bandit6
-- 33 bytes in size
+- Su propietario es el usuario bandit7.
+- Pertenece al grupo bandit6.
+- Tamaño de 33 bytes.
 
-We use `find` again, with different parameters:
+Utilizamos de nuevo `find`, con diferentes parámetros:
 
-- `find /`: start searching from the root directory.
-- `-user bandit7`: the file owner.
-- `-group bandit6`: the group the file belongs to.
-- `-size 33c`: the size of the file (33 bytes).
-- `2>/dev/null`: discards error messages  "Permission denied".
+- `find /`: comienza la búsqueda desde el directorio raíz.
+- `-user bandit7`: propietario del archivo.
+- `-group bandit6`: grupo al que pertenece el archivo.
+- `-size 33c`: tamaño del archivo (33 bytes).
+- `2>/dev/null`: descarta los mensajes de error «Permission denied».
 
 ```console
 bandit6@bandit:~$ find / -user bandit7 -group bandit6 -size 33c 2>/dev/null
@@ -207,24 +207,24 @@ bandit6@bandit:~$ cat /var/lib/dpkg/info/bandit7.password
 [REDACTED]
 ```
 
-## Level 7 → 8
+## Nivel 7 → 8
 
-The password for the next level is stored in the file **data.txt** next to the word **millionth**.
+La contraseña del siguiente nivel se encuentra en el archivo **data.txt**, junto a la palabra **millionth**.
 
-We filter the file with `grep`, looking for the word **`millionth`**.
+Filtramos el archivo con `grep`, buscando la palabra **`millionth`**.
 
 ```console
 bandit7@bandit:~$ cat data.txt | grep 'millionth'
 millionth       [REDACTED]
 ```
 
-## Level 8 → 9
+## Nivel 8 → 9
 
-The password for the next level is stored in the file **data.txt** and is the only line of text that occurs only once.
+La contraseña del siguiente nivel se encuentra en el archivo **data.txt** y es la única línea de texto que aparece una sola vez.
 
-- `sort`: sorts the lines alphabetically, so identical lines end up next to each other.
+- `sort`: ordena las líneas alfabéticamente, de forma que las líneas idénticas quedan juntas.
 
-- `uniq -u`: prints only the lines that are not repeated. It only compares adjacent lines, which is why we sort first.
+- `uniq -u`: muestra únicamente las líneas que no se repiten. Solo compara líneas adyacentes, por eso primero las ordenamos.
 
 ```console
 bandit8@bandit:~$ cat data.txt | sort | uniq -u
@@ -232,11 +232,11 @@ bandit8@bandit:~$ cat data.txt | sort | uniq -u
 bandit8@bandit:~$
 ```
 
-## Level 9 → 10
+## Nivel 9 → 10
 
-The password for the next level is stored in the file **data.txt** in one of the few human-readable strings, preceded by several ‘=’ characters.
+La contraseña del siguiente nivel se encuentra en el archivo **data.txt**, en una de las pocas cadenas de texto legibles, precedida de varios caracteres «=».
 
-We use **`strings`** to extract the human-readable text and then filter with **`grep`**, searching for the `==` sequence.
+Utilizamos **`strings`** para extraer el texto legible y después filtramos con **`grep`**, buscando la secuencia `==`.
 
 ```console
 bandit9@bandit:~$ cat data.txt | strings | grep '=='
@@ -246,11 +246,11 @@ bandit9@bandit:~$ cat data.txt | strings | grep '=='
 ========== [REDACTED]
 ```
 
-## Level 10 → 11
+## Nivel 10 → 11
 
-The password for the next level is stored in the file **data.txt**, which contains base64 encoded data.
+La contraseña del siguiente nivel se encuentra en el archivo **data.txt**, que contiene datos codificados en base64.
 
-To decode it we use **`base64 -d`**.
+Para decodificarlos, utilizamos **`base64 -d`**.
 
 ```console
 bandit10@bandit:~$ cat data.txt | base64 -d
@@ -258,22 +258,22 @@ The password is [REDACTED]
 bandit10@bandit:~$
 ```
 
-## Level 11 → 12
+## Nivel 11 → 12
 
-The goal for this level is to decode the contents of `data.txt`, which has been obfuscated using **ROT13**.
+El objetivo de este nivel es decodificar el contenido de `data.txt`, que ha sido ofuscado utilizando **ROT13**.
 
-ROT13 replaces each letter with the one 13 positions further in the alphabet. Since the alphabet has 26 letters, applying it twice returns the original text. We can use `tr` to translate the characters and recover it.
+ROT13 sustituye cada letra por la que se encuentra 13 posiciones más adelante en el alfabeto. Como el alfabeto tiene 26 letras, aplicarlo dos veces devuelve el texto original. Podemos utilizar `tr` para transformar los caracteres y recuperarlo.
 
 ```console
 bandit11@bandit:~$ cat data.txt | tr 'A-Za-z' 'N-ZA-Mn-za-m'
 The password is [REDACTED]
 ```
 
-## Level 12 → 13
+## Nivel 12 → 13
 
-The goal for this level is to recover the password from `data.txt`. The file is a hexdump of a file that has been repeatedly compressed and archived using different formats (`gzip`, `bzip2`, `tar`).
+El objetivo de este nivel es recuperar la contraseña de `data.txt`. El archivo es un volcado hexadecimal de un archivo que se ha comprimido y empaquetado repetidamente utilizando diferentes formatos (`gzip`, `bzip2`, `tar`).
 
-First, we create a temporary directory with `mktemp -d` and work there, since we can't write in our home directory.
+Primero, creamos un directorio temporal con `mktemp -d` y trabajamos en él, ya que no podemos escribir en nuestro directorio personal.
 
 ```console
 bandit12@bandit:~$ mktemp -d
@@ -282,7 +282,7 @@ bandit12@bandit:~$ cd /tmp/tmp.UGioqucwZo
 bandit12@bandit:/tmp/tmp.UGioqucwZo$ cp ~/data.txt .
 ```
 
-We convert the hexdump back to binary with `xxd -r`.
+Convertimos el volcado hexadecimal de nuevo a binario mediante `xxd -r`.
 
 ```console
 bandit12@bandit:/tmp/tmp.UGioqucwZo$ xxd -r data.txt data
@@ -290,7 +290,7 @@ bandit12@bandit:/tmp/tmp.UGioqucwZo$ file data
 data: gzip compressed data, was "data2.bin", last modified: Sat Sep 26 21:52:56 2026, max compression, from Unix
 ```
 
-At each step we identify the format with `file` and decompress accordingly. `gzip` and `bzip2` refuse to work on files without their usual extension, so we rename the file first (`.gz`, `.bz2`). `tar` doesn't care about the extension. The names stored inside the archives (`data5.bin`, `data6.bin`...) say nothing about the real format, so we always trust `file`.
+En cada paso identificamos el formato con `file` y descomprimimos según corresponda. `gzip` y `bzip2` no trabajan con archivos que no tengan su extensión habitual, por lo que primero renombramos el archivo (`.gz`, `.bz2`). A `tar` no le importa la extensión. Los nombres almacenados dentro de los archivos empaquetados (`data5.bin`, `data6.bin`...) no indican el formato real, por lo que siempre nos fiamos de `file`.
 
 ### gzip
 
@@ -319,7 +319,7 @@ bandit12@bandit:/tmp/tmp.UGioqucwZo$ file data4
 data4: POSIX tar archive (GNU)
 ```
 
-### tar archive
+### Archivo tar
 
 ```console
 bandit12@bandit:/tmp/tmp.UGioqucwZo$ mv data4 data4.tar
@@ -329,7 +329,7 @@ bandit12@bandit:/tmp/tmp.UGioqucwZo$ file data5.bin
 data5.bin: POSIX tar archive (GNU)
 ```
 
-We repeat the process until we find the ASCII text file.
+Repetimos el proceso hasta encontrar el archivo de texto ASCII.
 
 ```console
 bandit12@bandit:/tmp/tmp.UGioqucwZo$ tar -xvf data5.bin
@@ -351,20 +351,20 @@ bandit12@bandit:/tmp/tmp.UGioqucwZo$ file data8
 data8: ASCII text
 ```
 
-The full chain of formats was:
+La cadena completa de formatos fue:
 
-`hexdump → gzip → bzip2 → gzip → tar → tar → bzip2 → tar → gzip → ASCII text`
+`volcado hexadecimal → gzip → bzip2 → gzip → tar → tar → bzip2 → tar → gzip → texto ASCII`
 
 ```console
 bandit12@bandit:/tmp/tmp.UGioqucwZo$ cat data8
 The password is [REDACTED]
 ```
 
-## Level 13 → 14
+## Nivel 13 → 14
 
-The goal for this level is to use a private SSH key to connect to the next user.
+El objetivo de este nivel es utilizar una clave privada SSH para conectarnos como el siguiente usuario.
 
-We can see that the `sshkey.private` file contains an **OpenSSH private key**. Instead of using a password, we can use this key to authenticate as `bandit14`.
+Podemos ver que el archivo `sshkey.private` contiene una **clave privada de OpenSSH**. En lugar de utilizar una contraseña, podemos usar esta clave para autenticarnos como `bandit14`.
 
 ```console
 bandit13@bandit:~$ ls
@@ -377,7 +377,7 @@ b3BlbnNzaC1rZXktdjEAAAAABG5vbmUAAAAEbm9uZQAAAAAAAAABAAABlwAAAAdzc2gtcn
 -----END OPENSSH PRIVATE KEY-----
 ```
 
-We copy the contents of the key into a file on our own machine (`ssh1314`), restrict its permissions to `0600` (SSH refuses keys that other users can read) and connect as `bandit14` with the `-i` option.
+Copiamos el contenido de la clave en un archivo de nuestra propia máquina (`ssh1314`), restringimos sus permisos a `0600` (SSH rechaza las claves que pueden leer otros usuarios) y nos conectamos como `bandit14` con la opción `-i`.
 
 ```console
 $ chmod 0600 ssh1314
@@ -389,11 +389,11 @@ bandit14@bandit:~$ cat /etc/bandit_pass/bandit14
 [REDACTED]
 ```
 
-## Level 14 → 15
+## Nivel 14 → 15
 
-The goal for this level is to send the current password to a service running on **localhost** on port `30000`.
+El objetivo de este nivel es enviar la contraseña actual a un servicio que se está ejecutando en **localhost** en el puerto `30000`.
 
-For this we can use `nc` (Netcat), which allows us to establish a connection to a TCP port and send data to the service.
+Para ello podemos utilizar `nc` (Netcat), que nos permite establecer una conexión a un puerto TCP y enviar datos al servicio.
 
 ```console
 bandit14@bandit:~$ nc localhost 30000
@@ -402,11 +402,11 @@ Correct!
 [REDACTED]
 ```
 
-## Level 15 → 16
+## Nivel 15 → 16
 
-The goal for this level is similar to the previous one, but this time the service requires an **SSL/TLS connection**.
+El objetivo de este nivel es similar al anterior, pero esta vez el servicio requiere una **conexión SSL/TLS**.
 
-We can use `openssl s_client` to connect to the service and establish the encrypted connection.
+Podemos utilizar `openssl s_client` para conectarnos al servicio y establecer la conexión cifrada.
 
 ```console
 bandit15@bandit:~$ openssl s_client -connect localhost:30001
@@ -428,17 +428,17 @@ Correct!
 closed
 ```
 
-- `openssl`: command-line tool for the OpenSSL library.
-- `s_client`: subcommand that acts as an SSL/TLS client.
-- `-connect localhost:30001`: the host and port to connect to. A service speaking SSL/TLS is expected on that port.
+- `openssl`: herramienta de línea de comandos de la biblioteca OpenSSL.
+- `s_client`: subcomando que actúa como un cliente SSL/TLS.
+- `-connect localhost:30001`: host y puerto al que conectarse. Se espera un servicio que utilice SSL/TLS en ese puerto.
 
-Once connected, we type the current password and the server answers with the next one.
+Una vez conectados, escribimos la contraseña actual y el servidor responde con la siguiente.
 
-## Level 16 → 17
+## Nivel 16 → 17
 
-The goal for this level is to find which port in the range `31000-32000` is running the service we need.
+El objetivo de este nivel es encontrar qué puerto del rango `31000-32000` está ejecutando el servicio que necesitamos.
 
-We can use **Nmap** to scan the specified range of ports on `localhost`. Once we find the open ports, we have to determine which one is using SSL and provides the private SSH key.
+Podemos utilizar **Nmap** para escanear el rango de puertos especificado en `localhost`. Una vez encontrados los puertos abiertos, debemos determinar cuál utiliza SSL y proporciona la clave privada SSH.
 
 ```console
 bandit16@bandit:~$ nmap -sV -p 31000-32000 localhost
@@ -455,7 +455,7 @@ PORT      STATE SERVICE     VERSION
 31960/tcp open  echo
 ```
 
-Two of the ports speak SSL. Port `31518` simply echoes back what we send, so `31790` is the one we need.
+Dos de los puertos utilizan SSL. El puerto `31518` simplemente devuelve lo que le enviamos, por lo que el que necesitamos es el `31790`.
 
 ```console
 bandit16@bandit:~$ echo "[REDACTED]" | ncat --ssl localhost 31790
@@ -466,25 +466,25 @@ b3BlbnNzaC1rZXktdjEAAAAABG5vbmUAAAAEbm9uZQAAAAAAAAABAAABlwAAAAdzc2gtcn
 -----END OPENSSH PRIVATE KEY-----
 ```
 
-We save the returned key to a file (`ssh1617`), set its permissions to `0600` and log in as `bandit17`.
+Guardamos la clave devuelta en un archivo (`ssh1617`), establecemos sus permisos en `0600` e iniciamos sesión como `bandit17`.
 
 ```console
 $ chmod 0600 ssh1617
 $ ssh -i ssh1617 bandit17@bandit.labs.overthewire.org -p 2220
 ```
 
-## Level 17 → 18
+## Nivel 17 → 18
 
-The goal for this level is to find the password that has changed between `passwords.old` and `passwords.new`.
+El objetivo de este nivel es encontrar la contraseña que ha cambiado entre `passwords.old` y `passwords.new`.
 
-We can use the `diff` command to compare both files. It shows the exact line that was removed and the line that replaced it.
+Podemos utilizar el comando `diff` para comparar ambos archivos. Nos muestra exactamente la línea que se eliminó y la que la sustituyó.
 
 ```console
 bandit17@bandit:~$ ls
 passwords.new  passwords.old
 ```
 
-In the output, `<` marks the line from `passwords.old` and `>` the line from `passwords.new`, so the new password is the line starting with `>`.
+En la salida, `<` marca la línea de `passwords.old` y `>` la línea de `passwords.new`, por lo que la nueva contraseña es la línea que comienza por `>`.
 
 ```console
 bandit17@bandit:~$ diff passwords.old passwords.new
@@ -495,13 +495,13 @@ bandit17@bandit:~$ diff passwords.old passwords.new
 bandit17@bandit:~$
 ```
 
-## Level 18 → 19
+## Nivel 18 → 19
 
-The goal for this level is to read the password from the `readme` file.
+El objetivo de este nivel es leer la contraseña del archivo `readme`.
 
-The difficulty is that the `.bashrc` configuration logs the user out immediately after connecting. Because of this, we need to execute a command directly when establishing the SSH connection.
+La dificultad es que la configuración de `.bashrc` cierra la sesión del usuario inmediatamente después de conectarse. Por ello, necesitamos ejecutar un comando directamente al establecer la conexión SSH.
 
-Passing a command makes SSH run `sh` directly instead of starting the interactive login shell, so the logout in `.bashrc` never runs. The `-t` option forces a pseudo-terminal, which gives us a usable prompt. (Running the command directly, e.g. `ssh bandit18@bandit.labs.overthewire.org -p 2220 cat readme`, would also work.)
+Pasar un comando hace que SSH ejecute `sh` directamente en lugar de iniciar la shell interactiva de inicio de sesión, por lo que el cierre de sesión de `.bashrc` no llega a ejecutarse. La opción `-t` fuerza la asignación de una pseudoterminal, lo que nos proporciona un prompt utilizable. (Ejecutar el comando directamente, por ejemplo, `ssh bandit18@bandit.labs.overthewire.org -p 2220 cat readme`, también funcionaría).
 
 ```console
 $ ssh bandit18@bandit.labs.overthewire.org -p 2220
@@ -531,13 +531,13 @@ $ cat readme
 [REDACTED]
 ```
 
-## Level 19 → 20
+## Nivel 19 → 20
 
-The goal for this level is to use the `bandit20-do` program to execute a command as the user `bandit20`.
+El objetivo de este nivel es utilizar el programa `bandit20-do` para ejecutar un comando como el usuario `bandit20`.
 
-The file has the **setuid** permission enabled, which means that when it is executed, it runs with the permissions of its owner instead of the permissions of the current user.
+El archivo tiene activado el permiso **setuid**, lo que significa que cuando se ejecuta lo hace con los permisos de su propietario en lugar de con los del usuario actual.
 
-We can first use `whoami` to verify which user the program executes commands as, and then use it to read the password file belonging to `bandit20`.
+Primero podemos utilizar `whoami` para comprobar con qué usuario ejecuta comandos el programa y, después, utilizarlo para leer el archivo de contraseña perteneciente a `bandit20`.
 
 ```console
 bandit19@bandit:~$ ls -la
@@ -560,13 +560,13 @@ bandit19@bandit:~$ ./bandit20-do cat /etc/bandit_pass/bandit20
 [REDACTED]
 ```
 
-## Level 20 → 21
+## Nivel 20 → 21
 
-The goal for this level is to use the `suconnect` program to communicate with a service listening on a port.
+El objetivo de este nivel es utilizar el programa `suconnect` para comunicarnos con un servicio que está escuchando en un puerto.
 
-The program expects a port number as an argument. It connects to that port and checks whether the password received from the service matches the current password.
+El programa espera un número de puerto como argumento. Se conecta a ese puerto y comprueba si la contraseña recibida del servicio coincide con la contraseña actual.
 
-We can use `nc` to create a listening service locally and send the current password to it.
+Podemos utilizar `nc` para crear un servicio que escuche de forma local y enviarle la contraseña actual.
 
 ```console
 bandit20@bandit:~$ echo "[REDACTED]" | nc -lp 1234 &
@@ -579,11 +579,11 @@ Password matches, sending next password
 [1]+  Done             echo "[REDACTED]" | nc -lp 1234
 ```
 
-## Level 21 → 22
+## Nivel 21 → 22
 
-The goal for this level is to take advantage of a **cron job** that periodically executes a script as the user `bandit22`.
+El objetivo de este nivel es aprovechar una **tarea de cron** que ejecuta periódicamente un script como el usuario `bandit22`.
 
-First, we inspect the cron configuration to find which script is being executed. Then, we inspect that script to understand where it stores the password.
+Primero, inspeccionamos la configuración de cron para descubrir qué script se está ejecutando. Después, inspeccionamos ese script para entender dónde almacena la contraseña.
 
 ```console
 bandit21@bandit:~$ cat /etc/cron.d/cronjob_bandit22
@@ -603,13 +603,13 @@ bandit21@bandit:~$ cat /tmp/t7O6lds9S0RqQh9aMcz6ShpAoZKF7fgv
 [REDACTED]
 ```
 
-## Level 22 → 23
+## Nivel 22 → 23
 
-The goal for this level is again related to a **cron job**, but this time the script dynamically generates the name of the file where the password is stored.
+El objetivo de este nivel está relacionado de nuevo con una **tarea de cron**, pero esta vez el script genera dinámicamente el nombre del archivo en el que se almacena la contraseña.
 
-We first inspect the cron configuration and the script being executed. The script uses `whoami` to obtain the username and then creates an MD5 hash from a specific string containing that username.
+Primero, inspeccionamos la configuración de cron y el script que se está ejecutando. El script utiliza `whoami` para obtener el nombre de usuario y después crea un hash MD5 a partir de una cadena específica que contiene ese nombre de usuario.
 
-To obtain the file containing the password for `bandit23`, we can reproduce the same calculation with `md5sum`.
+Para obtener el archivo que contiene la contraseña de `bandit23`, podemos reproducir el mismo cálculo con `md5sum`.
 
 ```console
 bandit22@bandit:~$ cat /etc/cron.d/cronjob_bandit23
@@ -639,15 +639,15 @@ bandit22@bandit:~$ cat /tmp/8ca319486bfbbc3663ea0fbe81326349
 [REDACTED]
 ```
 
-## Level 23 → 24
+## Nivel 23 → 24
 
-The goal of this level is to take advantage of a **cron job** that periodically executes scripts as the user `bandit24`.
+El objetivo de este nivel es aprovechar una **tarea de cron** que ejecuta periódicamente scripts como el usuario `bandit24`.
 
-First, we inspect the cron configuration to identify the script that runs periodically. Then we examine the script to understand how it works.
+Primero, inspeccionamos la configuración de cron para identificar el script que se ejecuta periódicamente. Después, examinamos el script para entender cómo funciona.
 
-The script searches for files in `/var/spool/bandit24/foo`. If it finds a regular file owned by `bandit23`, it executes that file as `bandit24` and then deletes it.
+El script busca archivos en `/var/spool/bandit24/foo`. Si encuentra un archivo regular cuyo propietario es `bandit23`, ejecuta ese archivo como `bandit24` y después lo elimina.
 
-This allows us to create our own script and place it in that directory. When the cron job executes our script, it will run with the permissions of `bandit24`, allowing us to read the password file and save its contents in a temporary file.
+Esto nos permite crear nuestro propio script y colocarlo en ese directorio. Cuando la tarea de cron ejecute nuestro script, se ejecutará con los permisos de `bandit24`, lo que nos permitirá leer el archivo de contraseña y guardar su contenido en un archivo temporal.
 
 ```console
 bandit23@bandit:~$ cat /etc/cron.d/cronjob_bandit24
@@ -655,7 +655,7 @@ bandit23@bandit:~$ cat /etc/cron.d/cronjob_bandit24
 * * * * * bandit24 /usr/bin/cronjob_bandit24.sh &> /dev/null
 ```
 
-The configuration shows that the script runs every minute. We can now inspect its contents to understand the conditions under which our script will be executed.
+La configuración muestra que el script se ejecuta cada minuto. Ahora podemos inspeccionar su contenido para entender las condiciones en las que se ejecutará nuestro script.
 
 ```console
 bandit23@bandit:~$ cat /usr/bin/cronjob_bandit24.sh
@@ -681,9 +681,9 @@ do
 done
 ```
 
-The important part is that the script executes files owned by `bandit23` from the `bandit24` spool directory. We can exploit this behavior by creating a script that copies the next user's password to a place we can read.
+La parte importante es que el script ejecuta archivos propiedad de `bandit23` del directorio spool de `bandit24`. Podemos aprovechar este comportamiento creando un script que copie la contraseña del siguiente usuario en un lugar que podamos leer.
 
-First, we create a temporary directory where the output will be stored. Its permissions must allow `bandit24` to write there and us to read the result afterwards.
+Primero, creamos un directorio temporal en el que se almacenará la salida. Sus permisos deben permitir que `bandit24` escriba en él y que nosotros podamos leer posteriormente el resultado.
 
 ```console
 bandit23@bandit:~$ mktemp -d
@@ -692,7 +692,7 @@ bandit23@bandit:~$ cd /tmp/tmp.F0w3BA08JX
 bandit23@bandit:/tmp/tmp.F0w3BA08JX$ chmod 777 ./
 ```
 
-Then we write the script (`script.sh`). It copies the password of `bandit24` into our directory and makes the file readable.
+Después, escribimos el script (`script.sh`). Este copia la contraseña de `bandit24` en nuestro directorio y hace que el archivo sea legible.
 
 ```bash
 #!/bin/bash
@@ -702,14 +702,14 @@ cat /etc/bandit_pass/bandit24 > /tmp/tmp.F0w3BA08JX/passwd.txt
 chmod 667 /tmp/tmp.F0w3BA08JX/passwd.txt
 ```
 
-We make the script executable and copy it into the directory monitored by the cron job.
+Hacemos que el script sea ejecutable y lo copiamos en el directorio supervisado por la tarea de cron.
 
 ```console
 bandit23@bandit:/tmp/tmp.F0w3BA08JX$ chmod 777 script.sh
 bandit23@bandit:/tmp/tmp.F0w3BA08JX$ cp script.sh /var/spool/bandit24/foo/
 ```
 
-The cron job runs every minute, so we may have to wait a little. After that, we can read the file containing the password for `bandit24`.
+La tarea de cron se ejecuta cada minuto, por lo que puede que tengamos que esperar un poco. Después, podemos leer el archivo que contiene la contraseña de `bandit24`.
 
 ```console
 bandit23@bandit:/tmp/tmp.F0w3BA08JX$ ls
@@ -718,15 +718,15 @@ bandit23@bandit:/tmp/tmp.F0w3BA08JX$ cat passwd.txt
 [REDACTED]
 ```
 
-## Level 24 → 25
+## Nivel 24 → 25
 
-The goal of this level is to find the password for `bandit25`, which is protected by a four-digit PIN.
+El objetivo de este nivel es encontrar la contraseña de `bandit25`, que está protegida por un PIN de cuatro dígitos.
 
-The service listening on port `30002` expects the current password of `bandit24` and the correct PIN on the same line, separated by a space.
+El servicio que escucha en el puerto `30002` espera la contraseña actual de `bandit24` y el PIN correcto en la misma línea, separados por un espacio.
 
-Since the PIN can range from `0000` to `9999`, we can automate the process with a Bash script. We use `seq -w` to generate every possible combination while preserving leading zeros, and `echo` to print the password and each PIN.
+Como el PIN puede ir desde `0000` hasta `9999`, podemos automatizar el proceso con un script de Bash. Utilizamos `seq -w` para generar todas las combinaciones posibles conservando los ceros iniciales, y `echo` para imprimir la contraseña y cada PIN.
 
-Finally, we pipe all the combinations to the service using `nc`. The service checks each attempt and returns the next password when the correct PIN is found.
+Por último, enviamos todas las combinaciones al servicio a través de una tubería utilizando `nc`. El servicio comprueba cada intento y devuelve la siguiente contraseña cuando encuentra el PIN correcto.
 
 ```bash
 #!/bin/bash
@@ -736,9 +736,9 @@ for i in $(seq -w 0000 9999); do
 done | nc localhost 30002
 ```
 
-We save the script as `script.sh` (with `[REDACTED]` standing for the `bandit24` password) and run it. The service receives every possible PIN until it finds the correct one.
+Guardamos el script como `script.sh` (donde `[REDACTED]` representa la contraseña de `bandit24`) y lo ejecutamos. El servicio recibe todos los PIN posibles hasta encontrar el correcto.
 
-The output is very noisy, so we filter out the wrong attempts with `grep -v Wrong`.
+La salida contiene mucho ruido, por lo que filtramos los intentos incorrectos con `grep -v Wrong`.
 
 ```console
 bandit24@bandit:/tmp/tmp.yBOc3f4XQe$ sh script.sh | grep -v Wrong
@@ -746,23 +746,23 @@ I am the pincode checker for user bandit25. Please enter the password for user b
 Correct! The password of user bandit25 is `[REDACTED]`
 ```
 
-## Level 25 → 26
+## Nivel 25 → 26
 
-The goal of this level is to log in as `bandit26`. We don't have a password this time, but the home directory of `bandit25` contains a private SSH key.
+El objetivo de este nivel es iniciar sesión como `bandit26`. Esta vez no tenemos una contraseña, pero el directorio personal de `bandit25` contiene una clave privada SSH.
 
 ```console
 bandit25@bandit:~$ ls
 bandit26.sshkey
 ```
 
-If we try to use it, the connection is closed right away. To understand why, we check which **login shell** is configured for `bandit26` in `/etc/passwd` (it is the last field of the line). Instead of a standard interactive shell, the account uses `/usr/bin/showtext`.
+Si intentamos utilizarla, la conexión se cierra inmediatamente. Para entender por qué, comprobamos qué **shell de inicio de sesión** está configurada para `bandit26` en `/etc/passwd` (es el último campo de la línea). En lugar de una shell interactiva estándar, la cuenta utiliza `/usr/bin/showtext`.
 
 ```console
 bandit25@bandit:~$ grep bandit26 /etc/passwd
 bandit26:x:11026:11026:bandit level 26:/home/bandit26:/usr/bin/showtext
 ```
 
-Next, we examine the script to understand what happens when the account is accessed.
+A continuación, examinamos el script para entender qué ocurre cuando se accede a la cuenta.
 
 ```console
 bandit25@bandit:~$ cat /usr/bin/showtext
@@ -774,7 +774,7 @@ exec more ~/text.txt
 exit 0
 ```
 
-The script sets the terminal type and uses `more` to display `text.txt`. Because of `exec`, `more` replaces the shell process, so when it reaches the end of the file the session closes. That is why we are kicked out immediately.
+El script establece el tipo de terminal y utiliza `more` para mostrar `text.txt`. Debido a `exec`, `more` sustituye al proceso de la shell, de modo que cuando llega al final del archivo se cierra la sesión. Por eso se nos expulsa inmediatamente.
 
 ```console
 bandit25@bandit:~$ ssh -i bandit26.sshkey bandit26@localhost -p 2220
@@ -782,51 +782,51 @@ bandit25@bandit:~$ ssh -i bandit26.sshkey bandit26@localhost -p 2220
 Connection to localhost closed.
 ```
 
-`more` only waits for input when the text doesn't fit on the screen. So we **shrink the terminal window** until it is just a few lines tall and connect again with the same command. This time `more` stops at a `--More--` prompt instead of exiting.
+`more` solo espera una entrada cuando el texto no cabe en la pantalla. Por ello, **reducimos el tamaño de la ventana de la terminal** hasta que tenga una altura de unas pocas líneas y nos conectamos de nuevo con el mismo comando. Esta vez, `more` se detiene en el prompt `--More--` en lugar de salir.
 
-From there, we can escape to a shell:
+Desde ahí, podemos escapar a una shell:
 
-1. Press `v` at the `--More--` prompt. `more` opens the file in the default editor, **vim**.
-2. Inside vim, set the shell that vim will use. By default it would use the user's login shell, which is `showtext`, and we would be thrown out again:
+1. Pulsamos `v` en el prompt `--More--`. `more` abre el archivo en el editor predeterminado, **vim**.
+2. Dentro de vim, configuramos la shell que utilizará vim. Por defecto, utilizaría la shell de inicio de sesión del usuario, que es `showtext`, y volvería a expulsarnos:
 
    ```vim
    :set shell=/bin/bash
    ```
 
-3. Then we launch it:
+3. Después la iniciamos:
 
    ```vim
    :shell
    ```
 
-We now have a normal Bash session as `bandit26`. We can enlarge the terminal again and read the password file.
+Ahora tenemos una sesión normal de Bash como `bandit26`. Podemos volver a ampliar la terminal y leer el archivo de contraseña.
 
 ```console
 bandit26@bandit:~$ cat /etc/bandit_pass/bandit26
 [REDACTED]
 ```
 
-Keep this shell open: the next level starts from this same session.
+Mantén esta shell abierta: el siguiente nivel comienza desde esta misma sesión.
 
-## Level 26 → 27
+## Nivel 26 → 27
 
-The goal of this level is to use the `bandit27-do` program to execute commands with the permissions of the user `bandit27`.
+El objetivo de este nivel es utilizar el programa `bandit27-do` para ejecutar comandos con los permisos del usuario `bandit27`.
 
-First, we list the files in the current directory. We can then use the program to execute the `id` command and verify which user permissions are applied during execution.
+Primero, listamos los archivos del directorio actual. Después podemos utilizar el programa para ejecutar el comando `id` y comprobar qué permisos de usuario se aplican durante la ejecución.
 
 ```console
 bandit26@bandit:~$ ls
 bandit27-do  text.txt
 ```
 
-The output of `id` shows that the effective user ID (`euid`) belongs to `bandit27`, even though our current account is `bandit26`.
+La salida de `id` muestra que el ID de usuario efectivo (`euid`) pertenece a `bandit27`, aunque nuestra cuenta actual sea `bandit26`.
 
 ```console
 bandit26@bandit:~$ ./bandit27-do id
 uid=11026(bandit26) gid=11026(bandit26) euid=11027(bandit27) groups=11026(bandit26)
 ```
 
-This means that the program allows us to execute commands with the privileges of `bandit27`. We can use it to read the password file belonging to that user.
+Esto significa que el programa nos permite ejecutar comandos con los privilegios de `bandit27`. Podemos utilizarlo para leer el archivo de contraseña perteneciente a ese usuario.
 
 ```console
 bandit26@bandit:~$ ./bandit27-do cat /etc/bandit_pass/bandit27
@@ -834,41 +834,41 @@ bandit26@bandit:~$ ./bandit27-do cat /etc/bandit_pass/bandit27
 bandit26@bandit:~$
 ```
 
-## Level 27 → 28
+## Nivel 27 → 28
 
-The goal of this level is to retrieve the password for `bandit28` from a remote Git repository.
+El objetivo de este nivel es recuperar la contraseña de `bandit28` de un repositorio remoto de Git.
 
-We clone the repository using `git clone` and the SSH address provided by the challenge. The repository is hosted on the Bandit server and uses port `2220`.
+Clonamos el repositorio utilizando `git clone` y la dirección SSH proporcionada por el reto. El repositorio está alojado en el servidor de Bandit y utiliza el puerto `2220`.
 
 ```bash
 git clone ssh://bandit27-git@bandit.labs.overthewire.org:2220/home/bandit27-git/repo
 ```
 
-Once the repository has been cloned, we enter the resulting directory and list its contents. The repository contains a `README` file with information about the next level.
+Una vez clonado el repositorio, entramos en el directorio resultante y listamos su contenido. El repositorio contiene un archivo `README` con información sobre el siguiente nivel.
 
 ```console
 $ ls
 README
 ```
 
-We read the file to retrieve the password.
+Leemos el archivo para recuperar la contraseña.
 
 ```console
 $ cat README
 The password to the next level is: [REDACTED]
 ```
 
-## Level 28 → 29
+## Nivel 28 → 29
 
-The goal of this level is to find the password for `bandit29` in a Git repository.
+El objetivo de este nivel es encontrar la contraseña de `bandit29` en un repositorio de Git.
 
-We begin by cloning the repository and examining the `README.md` file. It contains information about the next level, but the password has been replaced with placeholder text.
+Comenzamos clonando el repositorio y examinando el archivo `README.md`. Contiene información sobre el siguiente nivel, pero la contraseña se ha sustituido por un texto de marcador de posición.
 
 ```bash
 git clone ssh://bandit28-git@bandit.labs.overthewire.org:2220/home/bandit28-git/repo
 ```
 
-We inspect the file to see what information is available.
+Inspeccionamos el archivo para ver qué información está disponible.
 
 ```console
 $ cat README.md
@@ -882,9 +882,9 @@ Some notes for level29 of bandit.
 - password: xxxxxxxxxx
 ```
 
-The password is no longer visible in the current version of the file. However, Git stores a history of changes, which means that an earlier version may still contain the original password.
+La contraseña ya no es visible en la versión actual del archivo. Sin embargo, Git almacena un historial de cambios, lo que significa que una versión anterior todavía podría contener la contraseña original.
 
-We can use `git log` to inspect the repository's commit history and identify a previous commit that modified the file.
+Podemos utilizar `git log` para inspeccionar el historial de commits del repositorio e identificar un commit anterior que haya modificado el archivo.
 
 ```console
 $ git log
@@ -907,7 +907,7 @@ Date:   Sat Sep 26 21:53:16 2026 +0000
     initial commit of README.md
 ```
 
-The commit named `add missing data` appears to be an earlier version that may contain the original credentials. We can use `git checkout` with its commit hash to inspect that version.
+El commit llamado `add missing data` parece ser una versión anterior que podría contener las credenciales originales. Podemos utilizar `git checkout` con el hash del commit para inspeccionar esa versión.
 
 ```console
 $ git checkout fac3dcdd94f71fb2d3286d6531d4b8523ec64d30
@@ -915,7 +915,7 @@ Note: switching to 'fac3dcdd94f71fb2d3286d6531d4b8523ec64d30'.
 [...]
 ```
 
-After switching to the earlier commit, we read the file again.
+Tras cambiar al commit anterior, volvemos a leer el archivo.
 
 ```console
 $ cat README.md
@@ -928,19 +928,19 @@ Some notes for level29 of bandit.
 - password: [REDACTED]
 ```
 
-The previous version contains the password that was removed from the latest commit.
+La versión anterior contiene la contraseña que se eliminó en el último commit.
 
-## Level 29 → 30
+## Nivel 29 → 30
 
-The goal of this level is to find the password for `bandit30` in a Git repository.
+El objetivo de este nivel es encontrar la contraseña de `bandit30` en un repositorio de Git.
 
-We clone the repository and inspect the `README.md` file. Unlike the previous level, the file does not contain a usable password. Instead, it explicitly indicates that there are no passwords in the current version.
+Clonamos el repositorio e inspeccionamos el archivo `README.md`. A diferencia del nivel anterior, el archivo no contiene una contraseña utilizable. En su lugar, indica explícitamente que no hay contraseñas en la versión actual.
 
 ```bash
 git clone ssh://bandit29-git@bandit.labs.overthewire.org:2220/home/bandit29-git/repo
 ```
 
-We check the contents of the file.
+Comprobamos el contenido del archivo.
 
 ```console
 $ cat README.md
@@ -953,9 +953,9 @@ Some notes for level30 of bandit.
 - password: <no passwords in production!>
 ```
 
-Git repositories can contain several branches, each representing a different line of development. The password may be present in a branch other than `master`.
+Los repositorios de Git pueden contener varias ramas, cada una de las cuales representa una línea de desarrollo diferente. La contraseña podría encontrarse en una rama distinta de `master`.
 
-We use `git branch -a` to list all local and remote branches. The output shows a remote branch called `dev`, which we can inspect.
+Utilizamos `git branch -a` para listar todas las ramas locales y remotas. La salida muestra una rama remota llamada `dev`, que podemos inspeccionar.
 
 ```console
 $ git branch -a
@@ -966,7 +966,7 @@ $ git branch -a
   remotes/origin/sploits-dev
 ```
 
-We switch to the `dev` branch and examine the file again.
+Cambiamos a la rama `dev` y volvemos a examinar el archivo.
 
 ```console
 $ git switch dev
@@ -974,7 +974,7 @@ branch 'dev' set up to track 'origin/dev'.
 Switched to a new branch 'dev'
 ```
 
-The new branch contains a different version of the README, which includes the password.
+La nueva rama contiene una versión diferente del README, que incluye la contraseña.
 
 ```console
 $ cat README.md
@@ -987,52 +987,52 @@ Some notes for level30 of bandit.
 - password: [REDACTED]
 ```
 
-## Level 30 → 31
+## Nivel 30 → 31
 
-The goal of this level is to find the password for `bandit31` in the Git repository.
+El objetivo de este nivel es encontrar la contraseña de `bandit31` en el repositorio de Git.
 
-We clone the repository and inspect the `README.md` file. The file does not contain the password, so we need to look for other Git objects that might hold useful information.
+Clonamos el repositorio e inspeccionamos el archivo `README.md`. El archivo no contiene la contraseña, por lo que debemos buscar otros objetos de Git que puedan contener información útil.
 
 ```bash
 git clone ssh://bandit30-git@bandit.labs.overthewire.org:2220/home/bandit30-git/repo
 ```
 
-The README contains only a short message and does not provide the credentials.
+El README contiene únicamente un mensaje breve y no proporciona las credenciales.
 
 ```console
 $ cat README.md
 just an epmty file... muahaha
 ```
 
-Git tags can point to specific objects or versions of a repository. We can list the available tags with `git tag` and investigate any that look relevant.
+Las etiquetas de Git pueden apuntar a objetos o versiones específicos de un repositorio. Podemos listar las etiquetas disponibles con `git tag` e investigar las que parezcan relevantes.
 
 ```console
 $ git tag
 secret
 ```
 
-The repository contains a tag named `secret`. We use `git show` to display the object referenced by this tag.
+El repositorio contiene una etiqueta llamada `secret`. Utilizamos `git show` para mostrar el objeto al que hace referencia esta etiqueta.
 
 ```console
 $ git show secret
 [REDACTED]
 ```
 
-The output contains the password for the next level.
+La salida contiene la contraseña del siguiente nivel.
 
-## Level 31 → 32
+## Nivel 31 → 32
 
-The goal of this level is to push a file to the remote Git repository with a specific name and content.
+El objetivo de este nivel es subir mediante push un archivo al repositorio remoto de Git con un nombre y un contenido específicos.
 
-The `README.md` file provides the requirements: the file must be named `key.txt`, contain the text `May I come in?`, and be pushed to the `master` branch.
+El archivo `README.md` proporciona los requisitos: el archivo debe llamarse `key.txt`, contener el texto `May I come in?` y subirse a la rama `master`.
 
-We first clone the repository.
+Primero clonamos el repositorio.
 
 ```bash
 git clone ssh://bandit31-git@bandit.labs.overthewire.org:2220/home/bandit31-git/repo
 ```
 
-We read the README to understand the requirements.
+Leemos el README para entender los requisitos.
 
 ```console
 $ cat README.md
@@ -1044,13 +1044,13 @@ Details:
     Branch: master
 ```
 
-We create the required file with the specified content.
+Creamos el archivo requerido con el contenido especificado.
 
 ```bash
 echo "May I come in?" > key.txt
 ```
 
-Next, we use `git add -f` to force Git to add the file. This is useful when a file is excluded by the repository's ignore rules.
+A continuación, utilizamos `git add -f` para forzar a Git a añadir el archivo. Esto resulta útil cuando un archivo está excluido por las reglas de ignorado del repositorio.
 
 ```console
 $ git add -f key.txt
@@ -1064,29 +1064,29 @@ $ git push
 [...]
 ```
 
-After committing and pushing the file to the remote repository, the server accepts the submission and returns the password for the next level.
+Tras hacer el commit y subir el archivo al repositorio remoto, el servidor acepta el envío y devuelve la contraseña del siguiente nivel.
 
-## Level 32 → 33
+## Nivel 32 → 33
 
-The goal of this level is to escape from a restricted shell that converts the commands we enter to uppercase.
+El objetivo de este nivel es escapar de una shell restringida que convierte a mayúsculas los comandos que introducimos.
 
-When we log in, we are presented with a special shell that displays the message `WELCOME TO THE UPPERCASE SHELL`. Normal commands may not work as expected because the shell transforms the input before executing it.
+Cuando iniciamos sesión, nos encontramos con una shell especial que muestra el mensaje `WELCOME TO THE UPPERCASE SHELL`. Es posible que los comandos normales no funcionen como esperamos porque la shell transforma la entrada antes de ejecutarla.
 
-The key is to enter `$0`. In a shell, `$0` normally represents the name or path of the currently running shell or script. In this challenge, using it allows us to escape the restricted shell and obtain another shell.
+La clave está en introducir `$0`. En una shell, `$0` normalmente representa el nombre o la ruta de la shell o del script que se está ejecutando. En este reto, utilizarlo nos permite escapar de la shell restringida y obtener otra shell.
 
 ```text
 WELCOME TO THE UPPERCASE SHELL
 >> $0
 ```
 
-Once we have escaped the restricted environment, we can start Bash directly using `/bin/bash`.
+Una vez que hemos escapado del entorno restringido, podemos iniciar Bash directamente utilizando `/bin/bash`.
 
 ```console
 $ /bin/bash
 bandit33@bandit:~$
 ```
 
-We now have access to a normal interactive shell. We can read the password file for `bandit33` to complete the final level.
+Ahora tenemos acceso a una shell interactiva normal. Podemos leer el archivo de contraseña de `bandit33` para completar el nivel final.
 
 ```console
 bandit33@bandit:~$ cat /etc/bandit_pass/bandit33
@@ -1094,11 +1094,11 @@ bandit33@bandit:~$ cat /etc/bandit_pass/bandit33
 bandit33@bandit:~$
 ```
 
-## Summary
+## Resumen
 
-- **Files and text:** `ls -la`, `cat`, `file`, `find`, `grep`, `sort`, `uniq`, `strings`, `diff`
-- **Encodings and compression:** `base64`, `tr` (ROT13), `xxd`, `gzip`, `bzip2`, `tar`
-- **Networking and SSH:** `ssh -i`, `nc`, `openssl s_client`, `nmap`
-- **Privileges and automation:** setuid binaries, cron jobs, Bash scripting
-- **Restricted shells:** `more` + vim, `$0`
-- **Git:** `clone`, `log`, `checkout`, branches, tags, `push`
+- **Archivos y texto:** `ls -la`, `cat`, `file`, `find`, `grep`, `sort`, `uniq`, `strings`, `diff`
+- **Codificación y compresión:** `base64`, `tr` (ROT13), `xxd`, `gzip`, `bzip2`, `tar`
+- **Redes y SSH:** `ssh -i`, `nc`, `openssl s_client`, `nmap`
+- **Privilegios y automatización:** binarios setuid, tareas de cron, scripting en Bash
+- **Shells restringidas:** `more` + vim, `$0`
+- **Git:** `clone`, `log`, `checkout`, ramas, etiquetas, `push`

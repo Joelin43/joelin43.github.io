@@ -6,6 +6,13 @@
 <title>{{ $title }}</title>
 
 {{ partial "meta.html" . }}
+{{/* Canonical and language alternatives */}}
+{{ if not (eq .Kind "404") }}
+  <link rel="canonical" href="{{ .Permalink }}" />
+  {{ range .AllTranslations }}
+    <link rel="alternate" hreflang="{{ .Language.Lang }}" href="{{ .Permalink }}" />
+  {{ end }}
+{{ end }}
 
 <!-- Favicon -->
 {{ with .Site.Params.favicon }}

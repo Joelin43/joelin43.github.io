@@ -37,7 +37,7 @@
     </header>
 
     {{ if not $pages }}
-    <p class="text-sm text-muted">Todavía no hay writeups en esta plataforma.</p>
+    <p class="text-sm text-muted">{{ i18n "noWriteups" }}</p>
     {{ end }}
 
     {{ range $known }}
@@ -50,7 +50,7 @@
     {{ end }}
     {{ if $group }}
     <div class="mb-10">
-      <h2 class="wu-group-head" style="--wu-diff: var(--wu-{{ $diff }});">{{ title $diff }} <span class="card-tag-pill">{{ len $group }}</span></h2>
+      <h2 class="wu-group-head" style="--wu-diff: var(--wu-{{ $diff }});">{{ or (i18n (printf "difficulty_%s" $diff)) (title $diff) }} <span class="card-tag-pill">{{ len $group }}</span></h2>
       <div class="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
         {{ range $group }}
         {{ partial "components/writeup-card.html" (dict "Page" . "Color" $color) }}
@@ -69,7 +69,7 @@
     {{ end }}
     {{ if $other }}
     <div class="mb-10">
-      <h2 class="wu-group-head">Unrated <span class="card-tag-pill">{{ len $other }}</span></h2>
+      <h2 class="wu-group-head">{{ i18n "difficulty_unrated" }} <span class="card-tag-pill">{{ len $other }}</span></h2>
       <div class="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
         {{ range $other }}
         {{ partial "components/writeup-card.html" (dict "Page" . "Color" $color) }}

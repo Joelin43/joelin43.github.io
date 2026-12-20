@@ -1,61 +1,51 @@
 +++
-title = "About Me"
-subtitle = "IT & Cybersecurity Student"
+title = "Sobre mí"
+subtitle = "Estudiante de informática y ciberseguridad"
 layout = "about-alternative"
 +++
 
-I'm currently studying **Administration of Computer Systems and Networks (ASIR)**, with a strong interest in **cybersecurity, Linux, networking and software development**.
+Actualmente estoy estudiando **Administración de Sistemas Informáticos en Red (ASIR)**, con un gran interés por la **ciberseguridad, Linux, las redes y el desarrollo de software**.
 
-I like learning by actually building and experimenting with things. Most of my projects start from something I want to understand better, whether it's setting up a Linux environment, deploying something with Docker, writing a small Python script or building a cybersecurity lab.
+Me gusta aprender creando cosas y experimentando. La mayoría de mis proyectos nacen de algo que quiero entender mejor, ya sea configurar un entorno Linux, desplegar algo con Docker, escribir un pequeño script en Python o montar un laboratorio de ciberseguridad.
 
-## What I'm Interested In
+## Mis intereses
 
-My main areas of interest are:
+Mis principales áreas de interés son:
 
-- **Cybersecurity** — Learning penetration testing, offensive security and security fundamentals through hands-on labs and challenges.
-    
-- **Linux & Systems** — Working with Linux, configuring systems and understanding how everything fits together.
-    
-- **Networking** — Learning how networks work and improving my knowledge of infrastructure and system administration.
-    
-- **Programming** — Mainly using Python for scripting and automation, while exploring other technologies through personal projects.
-    
-- **Self-hosting & Infrastructure** — Experimenting with Docker, services, virtual machines and my own lab environments.
-    
+- **Ciberseguridad** — Aprender pentesting, seguridad ofensiva y fundamentos de seguridad a través de laboratorios y retos prácticos.
+- **Linux y sistemas** — Trabajar con Linux, configurar sistemas y entender cómo funciona todo en conjunto.
+- **Redes** — Entender cómo funcionan las redes y mejorar mis conocimientos de infraestructura y administración de sistemas.
+- **Programación** — Principalmente Python para scripting y automatización, mientras exploro otras tecnologías mediante proyectos personales.
+- **Self-hosting e infraestructura** — Experimentar con Docker, servicios, máquinas virtuales y mis propios entornos de laboratorio.
 
-## What I'm Currently Doing
+## En qué estoy trabajando
 
-Right now I'm focused on:
+Actualmente me centro en:
 
-- Learning **pentesting and offensive security** through platforms such as Hack The Box and TryHackMe.
-    
-- Building my own **home cybersecurity lab** with vulnerable machines and isolated environments.
-    
-- Improving my **Linux, networking and system administration** skills.
-    
-- Building personal projects and documenting what I learn.
-    
-- Developing this portfolio to keep track of my projects, experiments and write-ups.
-    
+- Aprender **pentesting y seguridad ofensiva** mediante plataformas como Hack The Box y TryHackMe.
+- Montar mi propio **laboratorio doméstico de ciberseguridad** con máquinas vulnerables y entornos aislados.
+- Mejorar mis conocimientos de **Linux, redes y administración de sistemas**.
+- Crear proyectos personales y documentar lo que aprendo.
+- Desarrollar este portfolio para llevar un registro de mis proyectos, experimentos y writeups.
 
-## How I Learn
+## Cómo aprendo
 
-I prefer **hands-on learning**.
+Prefiero **aprender de forma práctica**.
 
-Instead of only following tutorials, I try to understand how things work by setting them up myself, breaking them, troubleshooting problems and documenting what I discover.
+En lugar de limitarme a seguir tutoriales, intento entender cómo funcionan las cosas configurándolas yo mismo, cometiendo errores, resolviendo problemas y documentando lo que descubro.
 
-That's also the reason why you'll find a mix of **projects, labs and write-ups** on this site.
+Por eso también encontrarás una combinación de **proyectos, laboratorios y writeups** en esta web.
 
-## Technologies
+## Tecnologías
 
-Some of the technologies and tools I've been working with include:
+Algunas de las tecnologías y herramientas con las que he estado trabajando son:
 
 **Linux · Python · Docker · Git · Bash · GitHub · Hugo · Markdown**
 
-This list will probably keep changing as I learn new things.
+Esta lista seguramente irá cambiando a medida que aprenda cosas nuevas.
 
-## What's Next
+## Próximos pasos
 
-My goal is to keep building a solid foundation in **IT and cybersecurity**, while gaining more practical experience through projects, labs and challenges.
+Mi objetivo es seguir construyendo una base sólida en **informática y ciberseguridad**, mientras gano experiencia práctica a través de proyectos, laboratorios y retos.
 
-I'm still learning, so this website is also a way of documenting that process and seeing how my skills develop over time.
+Todavía estoy aprendiendo, así que esta web también es una forma de documentar ese proceso y ver cómo evolucionan mis conocimientos con el tiempo.

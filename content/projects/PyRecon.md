@@ -1,6 +1,6 @@
 +++
 title = 'PyRecon'
-description="An automated nmap python script"
+description="Un script de Python para automatizar Nmap"
 date = '2026-09-14'
 draft = false
 repo = "https://github.com/Joelin43/PyRecon"
@@ -8,11 +8,11 @@ featured = false
 icon='devicon-python-plain'
 +++
 
-> A small Python networking project created to explore network reconnaissance, automation and command-line tooling.
+> Un pequeño proyecto de redes en Python para explorar el reconocimiento, la automatización y las herramientas de línea de comandos.
 
 ## Sobre el proyecto
 
-**PyReacon** es uno de mis proyectos personales en Python, creado como una forma de aprender y experimentar con conceptos relacionados con **redes, reconocimiento y automatización**.
+**PyRecon** es uno de mis proyectos personales en Python, creado como una forma de aprender y experimentar con conceptos relacionados con **redes, reconocimiento y automatización**.
 
 ## ¿Por qué lo hice?
 
@@ -38,7 +38,7 @@ El proyecto me permite juntar varias cosas que estoy aprendiendo:
 
 ## La idea
 
-La idea detrás de PyReacon es sencilla:
+La idea detrás de PyRecon es sencilla:
 
 **introducir un objetivo → realizar comprobaciones → obtener información → presentar los resultados de una forma clara.**
 
@@ -52,7 +52,7 @@ Es precisamente esta parte la que me parece más interesante del proyecto.
 
 ### Python
 
-PyReacon me ha servido para practicar Python fuera de ejercicios típicos de cursos.
+PyRecon me ha servido para practicar Python fuera de ejercicios típicos de cursos.
 
 He trabajado especialmente con:
 
@@ -80,13 +80,13 @@ Una de las cosas que más me ha ayudado ha sido encontrar problemas que no habí
 
 Otra parte importante del proyecto es utilizar Python como una capa de automatización sobre herramientas que ya existen.
 
-En lugar de intentar reinventar herramientas completas desde cero, PyReacon puede apoyarse en herramientas del sistema y encargarse de coordinar el proceso y presentar la información.
+En lugar de intentar reinventar herramientas completas desde cero, PyRecon puede apoyarse en herramientas del sistema y encargarse de coordinar el proceso y presentar la información.
 
 Esta idea me parece especialmente interesante para futuros proyectos más grandes.
 
 ## Decisiones técnicas
 
-Una de las cosas que quiero destacar de PyReacon no es únicamente **qué hace**, sino algunas decisiones que fui tomando durante su desarrollo.
+Una de las cosas que quiero destacar de PyRecon no es únicamente **qué hace**, sino algunas decisiones que fui tomando durante su desarrollo.
 
 Por ejemplo, decidí utilizar expresiones regulares para extraer determinados datos de la salida de comandos.
 
@@ -108,7 +108,7 @@ Por ejemplo:
 
 ## Lo que cambiaría
 
-PyReacon sigue siendo un proyecto de aprendizaje y precisamente por eso todavía tiene bastante margen de mejora.
+PyRecon sigue siendo un proyecto de aprendizaje y precisamente por eso todavía tiene bastante margen de mejora.
 
 Algunas ideas que me gustaría explorar en el futuro:
 
@@ -128,7 +128,7 @@ Algunas ideas que me gustaría explorar en el futuro:
 
 ## Qué representa este proyecto
 
-PyReacon probablemente no es un proyecto grande, pero lo veía un buen proyecto para empezar.
+PyRecon probablemente no es un proyecto grande, pero lo veía un buen proyecto para empezar.
 
 Prefiero empezar con algo pequeño, intentar hacerlo funcionar y después ir ampliándolo a medida que aparecen nuevas cosas que quiero aprender.
 

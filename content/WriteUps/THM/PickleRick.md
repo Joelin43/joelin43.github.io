@@ -1,40 +1,40 @@
 +++
 title = 'Pickle Rick'
-description = 'Pickle Rick is an easy Linux machine focused on web enumeration, credential exposure, and remote command execution through a web application.'
+description = 'Pickle Rick es una máquina Linux de dificultad fácil centrada en la enumeración web, la exposición de credenciales y la ejecución remota de comandos a través de una aplicación web.'
 date = '2026-12-14'
 difficulty = 'Easy' 
 draft = false
 featured = false
 icon = 'fa-solid fa-cucumber'
 +++
-# Objective
+# Objetivo
 
-The objective is to obtain three ingredients by exploring the file system and taking advantage of insecure sudo permissions.
+El objetivo es obtener tres ingredientes explorando el sistema de archivos y aprovechando unos permisos de sudo inseguros.
 
-## Skills
+## Habilidades
 
-- Web enumeration.
-- HTML source code analysis.
-- Directory and file enumeration.
-- Credential discovery.
-- Remote command execution.
-- Privilege escalation through sudo.
+- Enumeración web.
+- Análisis del código fuente HTML.
+- Enumeración de directorios y archivos.
+- Descubrimiento de credenciales.
+- Ejecución remota de comandos.
+- Escalada de privilegios mediante sudo.
 
 ---
 
-# 1. Reconnaissance
+# 1. Reconocimiento
 
-We start by accessing the website through the browser. The main page contains a message from Rick asking us to find three ingredients to turn him back into a human.
+Comenzamos accediendo a la web desde el navegador. La página principal contiene un mensaje de Rick en el que nos pide encontrar tres ingredientes para volver a convertirlo en humano.
 
-![Main Page](/images/Writeups/PickleRick/MainPage.png)
+![Página principal](/images/Writeups/PickleRick/MainPage.png)
 
-## Source code analysis
+## Análisis del código fuente
 
-We inspect the HTML source code in search of information that is not visible through the interface.
+Inspeccionamos el código fuente HTML en busca de información que no sea visible a través de la interfaz.
 
-![Source code](/images/Writeups/PickleRick/SourceCode.png)
+![Código fuente](/images/Writeups/PickleRick/SourceCode.png)
 
-Inside an HTML comment, we find the following username:
+Dentro de un comentario HTML, encontramos el siguiente nombre de usuario:
 
 ```text
 R1ckRul3s
@@ -42,11 +42,11 @@ R1ckRul3s
 
 ---
 
-# 2. Web enumeration
+# 2. Enumeración web
 
-## Directory enumeration
+## Enumeración de directorios
 
-We use Gobuster to discover files and directories within the web application.
+Utilizamos Gobuster para descubrir archivos y directorios dentro de la aplicación web.
 
 ```bash
 gobuster dir -u http://10.130.153.94 -x php,html,css,js,txt -w /usr/share/seclists/Discovery/Web-Content/common.txt
@@ -54,13 +54,13 @@ gobuster dir -u http://10.130.153.94 -x php,html,css,js,txt -w /usr/share/seclis
 
 ![Gobuster](/images/Writeups/PickleRick/Gobuster.png)
 
-Among the discovered resources, `login.php` and `robots.txt` are particularly interesting.
+Entre los recursos descubiertos, `login.php` y `robots.txt` resultan especialmente interesantes.
 
-## Credential discovery
+## Descubrimiento de credenciales
 
-We access the `robots.txt` file and find a string that could be the password associated with the previously discovered username.
+Accedemos al archivo `robots.txt` y encontramos una cadena de texto que podría ser la contraseña asociada al nombre de usuario descubierto anteriormente.
 
-![Robots file](/images/Writeups/PickleRick/Robots.png)
+![Archivo robots.txt](/images/Writeups/PickleRick/Robots.png)
 
 ```text
 Username: R1ckRul3s
@@ -69,82 +69,82 @@ Password: Wubbalubbadubdub
 
 ---
 
-# 3. Initial access
+# 3. Acceso inicial
 
-Using the credentials obtained during web enumeration, we authenticate through `login.php`.
+Utilizando las credenciales obtenidas durante la enumeración web, nos autenticamos a través de `login.php`.
 
-After logging in, we find a command panel that allows us to execute commands on the server. We check which user is executing these commands.
+Tras iniciar sesión, encontramos un panel de comandos que nos permite ejecutar comandos en el servidor. Comprobamos qué usuario está ejecutando estos comandos.
 
 ```bash
 id
 ```
 
-![Command execution](/images/Writeups/PickleRick/CommandExecution.png)
+![Ejecución de comandos](/images/Writeups/PickleRick/CommandExecution.png)
 
-The commands are executed as `www-data`, confirming that we have remote command execution through the web application.
+Los comandos se ejecutan como `www-data`, lo que confirma que tenemos ejecución remota de comandos a través de la aplicación web.
 
-## Obtaining the first ingredient
+## Obtención del primer ingrediente
 
-We enumerate the current directory and find a file named `Sup3rS3cretPickl3Ingred.txt`.
+Enumeramos el directorio actual y encontramos un archivo llamado `Sup3rS3cretPickl3Ingred.txt`.
 
-![Web directory](/images/Writeups/PickleRick/Directory.png)
+![Directorio web](/images/Writeups/PickleRick/Directory.png)
  
 
 ![cat.png](/images/Writeups/PickleRick/cat.png)
 
-If we try to use `cat` the page while say that the command is dissabled.
+Si intentamos utilizar `cat`, la página nos indica que el comando está deshabilitado.
 
-Since the file is located within the web directory, we can access it directly through the browser.
+Como el archivo se encuentra dentro del directorio web, podemos acceder a él directamente desde el navegador.
 
 ```text
 http://10.130.153.94/Sup3rS3cretPickl3Ingred.txt
 ```
 
-This is how we obtain the first ingredient.
+De esta forma obtenemos el primer ingrediente.
 
 ```text
 REDACTED
 ```
 
-## File system enumeration
+## Enumeración del sistema de archivos
 
-We also find a file named `clue.txt`. To read its contents, we use `cp` with `/dev/stdout` as an alternative to `cat`.
+También encontramos un archivo llamado `clue.txt`. Para leer su contenido, utilizamos `cp` con `/dev/stdout` como alternativa a `cat`.
 
 ```bash
 cp clue.txt /dev/stdout
 ```
 
-![Clue file](/images/Writeups/PickleRick/clue.png)
+![Archivo de pistas](/images/Writeups/PickleRick/clue.png)
 
-The message suggests that the remaining ingredients are located elsewhere in the file system.
+El mensaje sugiere que los ingredientes restantes se encuentran en otras partes del sistema de archivos.
 
-We list the contents of `/home` to identify the available user directories.
+Listamos el contenido de `/home` para identificar los directorios de usuario disponibles.
 
 ```bash
 ls /home
 ```
 
-![User directories](/images/Writeups/PickleRick/Users.png)
+![Directorios de usuario](/images/Writeups/PickleRick/Users.png)
 
-We find the `rick` and `ubuntu` directories. We proceed to investigate Rick's home directory.
+Encontramos los directorios `rick` y `ubuntu`. Procedemos a investigar el directorio personal de Rick.
 
 ```bash
 ls -la /home/rick
 ```
 
-![Rick home directory](/images/Writeups/PickleRick/RickFolder.png)
+![Directorio personal de Rick](/images/Writeups/PickleRick/RickFolder.png)
 
-## Obtaining the second ingredient
+## Obtención del segundo ingrediente
 
-Inside Rick's home directory, we find a file named `second ingredients`.
+Dentro del directorio personal de Rick, encontramos un archivo llamado `second ingredients`.
 
-We use the same technique to read its contents. The backslash escapes the space in the filename.
+Utilizamos la misma técnica para leer su contenido. La barra invertida permite escapar el espacio del nombre del archivo.
 
 ```bash
 cp /home/rick/second\ ingredients /dev/stdout
 ```
 
-This allows us to obtain the second ingredient.
+Esto nos permite obtener el segundo ingrediente.
 
 ```text
 REDACTED
@@ -152,43 +152,43 @@ REDACTED
 
 ---
 
-# 4. Privilege escalation
+# 4. Escalada de privilegios
 
-## Sudo permissions enumeration
+## Enumeración de permisos de sudo
 
-Once we have obtained the first two ingredients, we check which commands the current user can execute with elevated privileges.
+Una vez obtenidos los dos primeros ingredientes, comprobamos qué comandos puede ejecutar el usuario actual con privilegios elevados.
 
 ```bash
 sudo -l
 ```
 
-![Sudo permissions](/images/Writeups/PickleRick/sudol.png)
+![Permisos de sudo](/images/Writeups/PickleRick/sudol.png)
 
-We find the following permission:
+Encontramos el siguiente permiso:
 
 ```text
 (ALL) NOPASSWD: ALL
 ```
 
-This configuration allows `www-data` to execute any command through sudo without entering a password.
+Esta configuración permite a `www-data` ejecutar cualquier comando mediante sudo sin introducir una contraseña.
 
-## Obtaining the third ingredient
+## Obtención del tercer ingrediente
 
-Taking advantage of these permissions, we list the contents of the root directory.
+Aprovechando estos permisos, listamos el contenido del directorio de root.
 
 ```bash
 sudo ls -la /root
 ```
 
-![Root directory](/images/Writeups/PickleRick/RootFolder.png)
+![Directorio de root](/images/Writeups/PickleRick/RootFolder.png)
 
-We find a file named `3rd.txt`. By executing `cp` with root privileges, we can read the contents of this restricted file.
+Encontramos un archivo llamado `3rd.txt`. Al ejecutar `cp` con privilegios de root, podemos leer el contenido de este archivo restringido.
 
 ```bash
 sudo cp /root/3rd.txt /dev/stdout
 ```
 
-We obtain the final ingredient and complete the machine.
+Obtenemos el último ingrediente y completamos la máquina.
 
 ```text
 REDACTED
@@ -196,14 +196,14 @@ REDACTED
 
 ---
 
-# 5. Conclusion
+# 5. Conclusión
 
-Pickle Rick demonstrates how exposed credentials, a web command interface, and misconfigured sudo permissions can compromise a Linux system.
+Pickle Rick demuestra cómo las credenciales expuestas, una interfaz web de comandos y una configuración incorrecta de los permisos de sudo pueden comprometer un sistema Linux.
 
-Initial access is achieved through web enumeration and credential discovery, while the final ingredient is obtained by executing commands with elevated privileges.
+El acceso inicial se consigue mediante la enumeración web y el descubrimiento de credenciales, mientras que el último ingrediente se obtiene ejecutando comandos con privilegios elevados.
 
-## Identified vulnerabilities
+## Vulnerabilidades identificadas
 
-- Credential exposure through publicly accessible web resources.
-- Remote command execution through the web application.
-- Insecure sudo permissions configuration.
+- Exposición de credenciales a través de recursos web accesibles públicamente.
+- Ejecución remota de comandos a través de la aplicación web.
+- Configuración insegura de los permisos de sudo.

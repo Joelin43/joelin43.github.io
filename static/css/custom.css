@@ -110,3 +110,102 @@ html[data-theme="dark"] {
   color: var(--wu-diff);
   background-color: color-mix(in srgb, var(--wu-diff) 18%, transparent);
 }
+
+/* Language selector: native details/summary dropdown, in both navigation layouts. */
+.site-header {
+  position: relative;
+  z-index: 20;
+}
+.language-switcher {
+  position: relative;
+  flex: 0 0 auto;
+  font-size: .72rem;
+  font-weight: 600;
+  line-height: 1;
+}
+.language-switcher-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .35rem;
+  min-height: 32px;
+  padding: 0 .55rem;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  background: var(--color-bg);
+  color: var(--color-text-muted);
+  cursor: pointer;
+  list-style: none;
+  user-select: none;
+}
+.language-switcher-trigger::-webkit-details-marker {
+  display: none;
+}
+.language-switcher-trigger:hover,
+.language-switcher[open] .language-switcher-trigger {
+  color: var(--color-accent);
+}
+.language-switcher-trigger:focus-visible,
+.language-switcher-option:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+.language-switcher-chevron {
+  font-size: .55rem;
+  transition: transform .18s ease;
+}
+.language-switcher[open] .language-switcher-chevron {
+  transform: rotate(180deg);
+}
+.language-switcher-menu {
+  position: absolute;
+  z-index: 30;
+  top: calc(100% + .5rem);
+  right: 0;
+  min-width: 9.5rem;
+  padding: .3rem;
+  margin: 0;
+  list-style: none;
+  border: 1px solid var(--color-border);
+  border-radius: .75rem;
+  background: var(--color-surface);
+  color: var(--color-text);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, .22);
+}
+.language-switcher-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .6rem;
+  min-height: 36px;
+  padding: .6rem .65rem;
+  border-radius: .5rem;
+  text-decoration: none;
+  color: inherit;
+  white-space: nowrap;
+}
+a.language-switcher-option:hover,
+a.language-switcher-option:focus-visible {
+  background: color-mix(in srgb, var(--color-accent) 10%, var(--color-surface));
+  color: var(--color-accent);
+}
+.language-switcher-current {
+  color: var(--color-accent);
+}
+.translation-notice {
+  border-left: 2px solid var(--color-accent);
+  padding: .5rem .75rem;
+  margin-bottom: 1rem;
+  font-size: .8rem;
+  color: var(--color-text-muted);
+}
+@media (max-width: 767px) {
+  .nav-inner {
+    padding-inline: 0.25rem;
+  }
+}
+@media (max-width: 380px) {
+  .nav-inner > a > span {
+    display: none;
+  }
+}

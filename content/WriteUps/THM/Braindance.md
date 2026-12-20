@@ -1,65 +1,65 @@
 +++
 title = 'Braindance'
-description = 'Cyberpunk-themed Linux machine focused on API enumeration, credential exposure, and privilege escalation through sudo.'
+description = 'Máquina Linux de temática cyberpunk centrada en la enumeración de API, la exposición de credenciales y la escalada de privilegios mediante sudo.'
 date = '2026-11-26'
 difficulty = 'Easy' 
 draft = false
 featured = false
 icon = 'fa-solid fa-brain'
 +++
-# Objective
+# Objetivo
 
-Braindance is an easy Linux machine focused on web enumeration, source code analysis, and the exposure of sensitive information through an API.
+Braindance es una máquina Linux de dificultad fácil centrada en la enumeración web, el análisis del código fuente y la exposición de información sensible a través de una API.
 
-Privilege escalation is achieved by exploiting an insecure sudo permissions configuration.
+La escalada de privilegios se consigue aprovechando una configuración insegura de los permisos de sudo.
 
-## Skills
+## Habilidades
 
-- Port enumeration.
-- Web enumeration.
-- JavaScript code analysis.
-- API endpoint enumeration.
-- Credential exposure.
-- Privilege escalation through sudo.
+- Enumeración de puertos.
+- Enumeración web.
+- Análisis de código JavaScript.
+- Enumeración de endpoints de una API.
+- Exposición de credenciales.
+- Escalada de privilegios mediante sudo.
 
 ---
-# 1. Reconnaissance
+# 1. Reconocimiento
 
-## Port scanning
+## Escaneo de puertos
 
-We start by performing an Nmap scan to identify the open ports on the machine.
+Comenzamos realizando un escaneo con Nmap para identificar los puertos abiertos de la máquina.
 
 ```
 nmap -p- --open -sS --min-rate 5000 -n -Pn 10.130.154.58
 ```
 
-Once the open ports have been identified, we perform a second scan to obtain more detailed information about the services and their versions.
+Una vez identificados los puertos abiertos, realizamos un segundo escaneo para obtener información más detallada sobre los servicios y sus versiones.
 
 ```
 nmap -p 22,80 -sCV 10.130.154.58 -oN nmapscan
 ```
 
-## Open ports found
+## Puertos abiertos encontrados
 
-|Port|Service|
+|Puerto|Servicio|
 |---|---|
 |22/TCP|SSH|
 |80/TCP|HTTP|
 
-After finding an available HTTP service, we begin investigating the web application.
+Tras encontrar un servicio HTTP disponible, comenzamos a investigar la aplicación web.
 
 ---
-# 2. Web enumeration
+# 2. Enumeración web
 
-Upon accessing the website, we find a Braindance shop. At first glance, there is no authentication form or any particularly interesting functionality.
+Al acceder a la web, encontramos una tienda de Braindance. A primera vista, no hay ningún formulario de autenticación ni ninguna funcionalidad especialmente interesante.
 
-![BrainPage](/images/Writeups/Braindance/Brainpage.png)
+![Página de Braindance](/images/Writeups/Braindance/Brainpage.png)
 
-For this reason, we proceed to analyze the page's source code in search of information that is not visible through the interface.
+Por este motivo, procedemos a analizar el código fuente de la página en busca de información que no sea visible a través de la interfaz.
 
-## Source code analysis
+## Análisis del código fuente
 
-During the review, we notice that each Braindance is associated with a numerical identifier.
+Durante la revisión, observamos que cada Braindance está asociado a un identificador numérico.
 
 ```
 <div class="row" id="row-2" data-id="2">
@@ -70,9 +70,9 @@ During the review, we notice that each Braindance is associated with a numerical
 </div>
 ```
 
-When clicking on one of these elements, the `loadNotes()` function is executed with the corresponding identifier as an argument.
+Al hacer clic en uno de estos elementos, se ejecuta la función `loadNotes()` con el identificador correspondiente como argumento.
 
-At the end of the source code, we find the implementation of this function.
+Al final del código fuente, encontramos la implementación de esta función.
 
 ```
 async function loadNotes(id){
@@ -91,17 +91,17 @@ async function loadNotes(id){
 }
 ```
 
-The most interesting part of this function is the request made using `fetch()`.
+La parte más interesante de esta función es la petición realizada mediante `fetch()`.
 
 ```
 const r = await fetch('/api/dance.php?id='+id);
 ```
 
-This request reveals an API endpoint that receives an identifier through the `id` parameter and returns information about the requested Braindance in JSON format.
+Esta petición revela un endpoint de la API que recibe un identificador a través del parámetro `id` y devuelve información sobre el Braindance solicitado en formato JSON.
 
-## API enumeration
+## Enumeración de la API
 
-We access the endpoint directly from the browser to see how it works.
+Accedemos al endpoint directamente desde el navegador para comprobar cómo funciona.
 
 ```
 http://10.130.154.58/api/dance.php?id=2
@@ -109,26 +109,26 @@ http://10.130.154.58/api/dance.php?id=2
 
 ![dancephp](/images/Writeups/Braindance/dancephp.png)
 
-Since the identifiers are numerical, we can manually modify the `id` parameter to check whether other records are accessible.
+Como los identificadores son numéricos, podemos modificar manualmente el parámetro `id` para comprobar si es posible acceder a otros registros.
 
 ```
 http://10.130.154.58/api/dance.php?id=1
 ```
 
-When querying the record with identifier 1, we find a note containing credentials for accessing the machine.
+Al consultar el registro con identificador 1, encontramos una nota que contiene credenciales para acceder a la máquina.
 
-The application exposes sensitive information through its API, allowing us to obtain credentials without authentication.
+La aplicación expone información sensible a través de su API, lo que nos permite obtener credenciales sin autenticación.
 
 ---
-# 3. Initial access
+# 3. Acceso inicial
 
-Using the credentials obtained during web enumeration, we access the machine through the previously identified SSH service.
+Utilizando las credenciales obtenidas durante la enumeración web, accedemos a la máquina a través del servicio SSH identificado anteriormente.
 
 ```
 ssh braindancer@10.130.154.58
 ```
 
-Once inside the machine, we find the `user.txt` file in the user's home directory.
+Una vez dentro de la máquina, encontramos el archivo `user.txt` en el directorio personal del usuario.
 
 ```
 braindancer@braindance-shop:~$ ls
@@ -138,48 +138,48 @@ braindancer@braindance-shop:~$ cat user.txt
 THM{REDACTED}
 ```
 
-This is how we obtain the first flag of the machine.
+De esta forma obtenemos la primera flag de la máquina.
 
 ---
-# 4. Privilege escalation
+# 4. Escalada de privilegios
 
-## Sudo permissions enumeration
+## Enumeración de permisos de sudo
 
-Once we have gained access to the system, we check which commands our user can execute with elevated privileges.
+Una vez que hemos accedido al sistema, comprobamos qué comandos puede ejecutar nuestro usuario con privilegios elevados.
 
 ```
 sudo -l
 ```
 
-We obtain the following result:
+Obtenemos el siguiente resultado:
 
 ```
 User braindancer may run the following commands on braindance-shop:
     (root) NOPASSWD: /usr/bin/vim
 ```
 
-This configuration indicates that the `braindancer` user can run Vim as root without entering a password.
+Esta configuración indica que el usuario `braindancer` puede ejecutar Vim como root sin introducir una contraseña.
 
-Vim is a text editor that allows us to open and modify files. By running it with root privileges, we can access files that would normally be restricted to our user.
+Vim es un editor de texto que nos permite abrir y modificar archivos. Al ejecutarlo con privilegios de root, podemos acceder a archivos que normalmente estarían restringidos para nuestro usuario.
 
-## Obtaining the root flag
+## Obtención de la flag de root
 
-By taking advantage of this configuration, we directly open the file containing the root flag.
+Aprovechando esta configuración, abrimos directamente el archivo que contiene la flag de root.
 
 ```
 sudo vim /root/root.txt
 ```
 
-Since Vim is running with root privileges, we can read the contents of the file and obtain the final flag of the machine.
+Como Vim se está ejecutando con privilegios de root, podemos leer el contenido del archivo y obtener la flag final de la máquina.
 
 ---
-# 5. Conclusion
+# 5. Conclusión
 
-Braindance demonstrates how the exposure of sensitive information through an API, combined with misconfigured sudo permissions, can compromise the security of a system.
+Braindance demuestra cómo la exposición de información sensible a través de una API, combinada con una configuración incorrecta de los permisos de sudo, puede comprometer la seguridad de un sistema.
 
-Initial access is achieved through source code analysis and API identifier enumeration, while access to the root flag is obtained by taking advantage of Vim's elevated privileges.
+El acceso inicial se consigue mediante el análisis del código fuente y la enumeración de identificadores de la API, mientras que el acceso a la flag de root se obtiene aprovechando los privilegios elevados de Vim.
 
-## Identified vulnerabilities
+## Vulnerabilidades identificadas
 
-- Credential exposure through an API.
-- Insecure sudo permissions configuration.
+- Exposición de credenciales a través de una API.
+- Configuración insegura de los permisos de sudo.

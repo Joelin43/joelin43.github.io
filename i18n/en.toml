@@ -1,0 +1,170 @@
+[home]
+other = "Home"
+
+[about]
+other = "About"
+
+[projects]
+other = "Projects"
+
+[writeups]
+other = "Writeups"
+
+[language]
+other = "Select language"
+
+[translationFallback]
+other = "home page (no translation available)"
+
+[toggleNavigation]
+other = "Toggle navigation"
+
+[openNavigation]
+other = "Open navigation"
+
+[toggleTheme]
+other = "Toggle dark mode"
+
+[noProjects]
+other = "No projects yet."
+
+[viewAllProjects]
+other = "View all projects"
+
+[techStack]
+other = "Tech Stack"
+
+[projectsDescription]
+other = "A selection of things I've been building."
+
+[newerProjects]
+other = "Newer projects"
+
+[olderProjects]
+other = "Older projects"
+
+[featured]
+other = "Featured"
+
+[repo]
+other = "Repo"
+
+[demo]
+other = "Demo"
+
+[website]
+other = "Website"
+
+[rights]
+other = "All rights reserved."
+
+[builtWith]
+other = "Built with"
+
+[goBack]
+other = "Go back"
+
+[search]
+other = "Search"
+
+[backToTop]
+other = "Back to top"
+
+[quickActions]
+other = "Open quick actions"
+
+[minRead]
+other = "min read"
+
+[tableOfContents]
+other = "Table of Contents"
+
+[toggleToc]
+other = "Toggle table of contents"
+
+[experience]
+other = "Experience"
+
+[searchStart]
+other = "Start searching"
+
+[searchHint]
+other = "Enter keywords to search articles."
+
+[searchNoResults]
+other = "No results found"
+
+[searchTryAgain]
+other = "Try different keywords or check your spelling."
+
+[untitled]
+other = "Untitled"
+
+[searchPlaceholder]
+other = "Search posts..."
+
+[closeSearch]
+other = "Close search"
+
+[navigate]
+other = "Navigate"
+
+[select]
+other = "Select"
+
+[close]
+other = "Close"
+
+[shortcut]
+other = "Shortcut"
+
+[noWriteups]
+other = "There are no writeups on this platform yet."
+
+[difficulty_easy]
+other = "Easy"
+
+[difficulty_medium]
+other = "Medium"
+
+[difficulty_hard]
+other = "Hard"
+
+[difficulty_insane]
+other = "Insane"
+
+[difficulty_unrated]
+other = "Unrated"
+
+[originalContent]
+other = "This writeup is available in its original language."
+
+[originalEnglish]
+other = "English content"
+
+[notFound]
+other = "Page Not Found"
+
+[notFoundDescription]
+other = "The page you're looking for doesn't exist or has been moved."
+
+[notFoundHint]
+other = "Try searching for what you need, or return to the homepage."
+
+[goHome]
+other = "Go Home"
+
+[interests]
+other = "You might be interested in:"
+
+[exploreWork]
+other = "Explore my work"
+
+[learnAbout]
+other = "Learn more about me"
+
+[recentContent]
+other = "Recent Content"
+
+[readArticles]
+other = "Read latest articles"

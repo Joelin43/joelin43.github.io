@@ -1,44 +1,18 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
-  xmlns:xhtml="http://www.w3.org/1999/xhtml">
-  <url>
-    <loc>http://localhost:1313/writeups/htb/</loc>
-    <lastmod>2026-09-14T19:50:29+02:00</lastmod>
-  </url><url>
-    <loc>http://localhost:1313/writeups/thm/</loc>
-    <lastmod>2026-09-14T19:50:32+02:00</lastmod>
-  </url><url>
-    <loc>http://localhost:1313/writeups/overthewire/</loc>
-    <lastmod>2026-09-14T19:50:32+02:00</lastmod>
-  </url><url>
-    <loc>http://localhost:1313/writeups/thm/bountyhacker/</loc>
-    <lastmod>2026-12-20T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>http://localhost:1313/</loc>
-    <lastmod>2026-12-20T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>http://localhost:1313/writeups/thm/picklerick/</loc>
-    <lastmod>2026-12-14T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>http://localhost:1313/writeups/thm/braindance/</loc>
-    <lastmod>2026-11-26T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>http://localhost:1313/writeups/overthewire/bandit/bandit/</loc>
-    <lastmod>2026-10-27T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>http://localhost:1313/writeups/</loc>
-    <lastmod>2026-09-14T19:50:06+02:00</lastmod>
-  </url><url>
-    <loc>http://localhost:1313/projects/</loc>
-    <lastmod>2026-09-14T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>http://localhost:1313/projects/pyrecon/</loc>
-    <lastmod>2026-09-14T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>http://localhost:1313/about/</loc>
-  </url><url>
-    <loc>http://localhost:1313/categories/</loc>
-  </url><url>
-    <loc>http://localhost:1313/tags/</loc>
-  </url>
-</urlset>
+<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+	
+		<sitemap>
+			<loc>http://localhost:1313/es/sitemap.xml</loc>
+			
+				<lastmod>2026-12-20T00:00:00+00:00</lastmod>
+			
+		</sitemap>
+	
+		<sitemap>
+			<loc>http://localhost:1313/en/sitemap.xml</loc>
+			
+				<lastmod>2026-12-20T00:00:00+00:00</lastmod>
+			
+		</sitemap>
+	
+</sitemapindex>

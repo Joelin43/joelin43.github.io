@@ -1,0 +1,36 @@
+{{- $current := . -}}
+{{- $translations := $current.AllTranslations -}}
+{{- if hugo.IsMultilingual -}}
+<details class="language-switcher" data-language-switcher>
+  <summary class="language-switcher-trigger" aria-label="{{ i18n "language" }}: {{ $current.Language.LanguageName }}">
+    <i class="fa-solid fa-globe" aria-hidden="true"></i>
+    <span>{{ upper $current.Language.Lang }}</span>
+    <i class="fa-solid fa-chevron-down language-switcher-chevron" aria-hidden="true"></i>
+  </summary>
+  <ul class="language-switcher-menu" aria-label="{{ i18n "language" }}">
+    {{- range $current.Site.Home.AllTranslations -}}
+      {{- $lang := .Language.Lang -}}
+      {{- $target := . -}}
+      {{- $hasTranslation := false -}}
+      {{- range $translations -}}
+        {{- if eq .Language.Lang $lang -}}
+          {{- $target = . -}}
+          {{- $hasTranslation = true -}}
+        {{- end -}}
+      {{- end -}}
+      <li>
+        {{- if eq $lang $current.Language.Lang -}}
+          <span class="language-switcher-option language-switcher-current" lang="{{ $lang }}" aria-current="true">
+            <span>{{ .Language.LanguageName }}</span>
+            <i class="fa-solid fa-check" aria-hidden="true"></i>
+          </span>
+        {{- else -}}
+          <a class="language-switcher-option" href="{{ $target.RelPermalink }}" lang="{{ $lang }}" hreflang="{{ $lang }}" title="{{ .Language.LanguageName }}{{ if not $hasTranslation }} — {{ i18n "translationFallback" }}{{ end }}">
+            <span>{{ .Language.LanguageName }}</span>
+          </a>
+        {{- end -}}
+      </li>
+    {{- end -}}
+  </ul>
+</details>
+{{- end -}}

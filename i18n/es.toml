@@ -1,0 +1,170 @@
+[home]
+other = "Inicio"
+
+[about]
+other = "Sobre mí"
+
+[projects]
+other = "Proyectos"
+
+[writeups]
+other = "Writeups"
+
+[language]
+other = "Seleccionar idioma"
+
+[translationFallback]
+other = "página de inicio (sin traducción disponible)"
+
+[toggleNavigation]
+other = "Mostrar u ocultar navegación"
+
+[openNavigation]
+other = "Abrir navegación"
+
+[toggleTheme]
+other = "Cambiar tema claro u oscuro"
+
+[noProjects]
+other = "Todavía no hay proyectos."
+
+[viewAllProjects]
+other = "Ver todos los proyectos"
+
+[techStack]
+other = "Tecnologías"
+
+[projectsDescription]
+other = "Una selección de lo que he estado creando."
+
+[newerProjects]
+other = "Proyectos más recientes"
+
+[olderProjects]
+other = "Proyectos anteriores"
+
+[featured]
+other = "Destacado"
+
+[repo]
+other = "Repo"
+
+[demo]
+other = "Demo"
+
+[website]
+other = "Web"
+
+[rights]
+other = "Todos los derechos reservados."
+
+[builtWith]
+other = "Creado con"
+
+[goBack]
+other = "Volver"
+
+[search]
+other = "Buscar"
+
+[backToTop]
+other = "Volver arriba"
+
+[quickActions]
+other = "Abrir acciones rápidas"
+
+[minRead]
+other = "min de lectura"
+
+[tableOfContents]
+other = "Índice"
+
+[toggleToc]
+other = "Mostrar u ocultar índice"
+
+[experience]
+other = "Experiencia"
+
+[searchStart]
+other = "Comienza a buscar"
+
+[searchHint]
+other = "Introduce palabras clave para buscar artículos."
+
+[searchNoResults]
+other = "No se encontraron resultados"
+
+[searchTryAgain]
+other = "Prueba con otros términos o revisa la ortografía."
+
+[untitled]
+other = "Sin título"
+
+[searchPlaceholder]
+other = "Buscar publicaciones..."
+
+[closeSearch]
+other = "Cerrar búsqueda"
+
+[navigate]
+other = "Navegar"
+
+[select]
+other = "Seleccionar"
+
+[close]
+other = "Cerrar"
+
+[shortcut]
+other = "Atajo"
+
+[noWriteups]
+other = "Todavía no hay writeups en esta plataforma."
+
+[difficulty_easy]
+other = "Fácil"
+
+[difficulty_medium]
+other = "Media"
+
+[difficulty_hard]
+other = "Difícil"
+
+[difficulty_insane]
+other = "Extrema"
+
+[difficulty_unrated]
+other = "Sin clasificar"
+
+[originalContent]
+other = "Este writeup se conserva en su idioma original (inglés). La traducción al castellano aún no está disponible."
+
+[originalEnglish]
+other = "Contenido en inglés"
+
+[notFound]
+other = "Página no encontrada"
+
+[notFoundDescription]
+other = "La página que buscas no existe o se ha movido."
+
+[notFoundHint]
+other = "Prueba a buscar lo que necesitas o vuelve al inicio."
+
+[goHome]
+other = "Ir al inicio"
+
+[interests]
+other = "También te puede interesar:"
+
+[exploreWork]
+other = "Explora mis proyectos"
+
+[learnAbout]
+other = "Conoce un poco más sobre mí"
+
+[recentContent]
+other = "Contenido reciente"
+
+[readArticles]
+other = "Leer las últimas publicaciones"

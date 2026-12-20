@@ -19,7 +19,7 @@
     if (indexLoaded) return;
     indexLoaded = true;
 
-    fetch("/index.json")
+    fetch(overlay.dataset.indexUrl || "/index.json")
       .then(function (r) {
         if (!r.ok) throw new Error("index.json not found");
         return r.json();
@@ -66,8 +66,8 @@
         resultsEl.innerHTML =
           '<div class="search-empty-state">' +
           '<div class="search-empty-icon"><i class="fa-solid fa-magnifying-glass text-[1rem]"></i></div>' +
-          '<p class="search-empty-title">Start searching</p>' +
-          '<p class="search-empty-subtitle">Enter keywords to search articles.</p>' +
+          '<p class="search-empty-title">' + (overlay.dataset.emptyTitle || 'Start searching') + '</p>' +
+          '<p class="search-empty-subtitle">' + (overlay.dataset.emptySubtitle || 'Enter keywords to search articles.') + '</p>' +
           "</div>";
       }
     }, 180);
@@ -115,8 +115,8 @@
       resultsEl.innerHTML =
         '<div class="search-empty-state">' +
         '<div class="search-empty-icon"><i class="fa-solid fa-magnifying-glass text-[1rem]"></i></div>' +
-        '<p class="search-empty-title">Start searching</p>' +
-        '<p class="search-empty-subtitle">Enter keywords to search articles.</p>' +
+        '<p class="search-empty-title">' + (overlay.dataset.emptyTitle || 'Start searching') + '</p>' +
+        '<p class="search-empty-subtitle">' + (overlay.dataset.emptySubtitle || 'Enter keywords to search articles.') + '</p>' +
         "</div>";
       return;
     }
@@ -126,20 +126,20 @@
       resultsEl.innerHTML =
         '<div class="search-empty-state">' +
         '<div class="search-empty-icon"><i class="fa-solid fa-circle-exclamation text-[1rem]"></i></div>' +
-        '<p class="search-empty-title">No results found</p>' +
-        '<p class="search-empty-subtitle">Try different keywords or check your spelling.</p>' +
+        '<p class="search-empty-title">' + (overlay.dataset.noResults || 'No results found') + '</p>' +
+        '<p class="search-empty-subtitle">' + (overlay.dataset.noResultsSubtitle || 'Try different keywords or check your spelling.') + '</p>' +
         "</div>";
       return;
     }
 
     var html = matches
       .map(function (p, index) {
-        var title = highlightText(p.title || "Untitled", q);
+        var title = highlightText(p.title || overlay.dataset.untitled || "Untitled", q);
         var section = p.section || "";
         var summary = truncateText(p.summary || "", 120);
         var highlightedSummary = highlightText(summary, q);
         var icon = getSectionIcon(section);
-        var date = p.date ? new Date(p.date).toLocaleDateString("en-US", {
+        var date = p.date ? new Date(p.date).toLocaleDateString(document.documentElement.lang || "en", {
           year: "numeric",
           month: "short",
           day: "numeric"

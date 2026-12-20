@@ -1,5 +1,7 @@
 baseURL = 'https://joelin43.github.io'
 languageCode = 'es'
+defaultContentLanguage = "es"
+defaultContentLanguageInSubdir = false
 title = 'Joel Rovira | IT & Cybersecurity'
 theme = "minimal-black"
 
@@ -27,11 +29,11 @@ theme = "minimal-black"
   logo = "images/logo.png"
 
   # Project and blog intro text
-  projectsIntro = "Selected projects to display list." # Can be empty
+  projectsIntro = "Una selección de mis proyectos." # Can be empty
   blogIntro = "" # Can be empty
-  
+
   customCSS = ["css/custom.css"]
-  
+
   # Web App Manifest Configuration (PWA support)
   [params.manifest]
     themeColor = "#e82525"
@@ -58,11 +60,11 @@ theme = "minimal-black"
     showLatestPosts = true
     featuredProjectsLimit = 3
     latestPostsLimit = 3
-    projectsTitle = "Proyects"
+    projectsTitle = "Proyectos"
     projectsSubtitle = ""
-    blogTitle = "Latest Writing"
+    blogTitle = "Últimas publicaciones"
     blogSubtitle = ""
-    techMarqueeLabel = "Experienced In"
+    techMarqueeLabel = "Tecnologías con las que trabajo"
 
     # Technology Stack Display
   [[params.home.tech]]
@@ -76,15 +78,15 @@ theme = "minimal-black"
     [[params.home.tech]]
       label = "Git"
       icon = "devicon-git-plain"
-    
+
     [[params.home.tech]]
       label = "Debian"
       icon = "devicon-debian-plain"
-    
+
     [[params.home.tech]]
       label = "Arch"
       icon = "devicon-archlinux-plain"
-    
+
     [[params.home.tech]]
       label = "GitHub"
       icon = "devicon-github-original"
@@ -103,26 +105,26 @@ theme = "minimal-black"
 
     [[params.home.techReverse]]
       label = "HTML"
-      icon = "devicon-html5-plain"   
-            
+      icon = "devicon-html5-plain"
+
     [[params.home.techReverse]]
       label = "CSS"
-      icon = "devicon-css3-plain"  
+      icon = "devicon-css3-plain"
 
   # About Page Alternative Layout Configuration - Optional
   [params.about.alt]
     # Stats displayed in the profile card sidebar
     [[params.about.alt.stats]]
       value = "ASIR"
-      label = "Studies"
-    
+      label = "Estudios"
+
     [[params.about.alt.stats]]
       value = "Linux"
-      label = "Daily Environment"
-    
+      label = "Entorno habitual"
+
     [[params.about.alt.stats]]
-      value = "Cyber"
-      label = "Main Interest"
+      value = "Ciberseguridad"
+      label = "Interés principal"
 
     # Skills/Tech Stack badges with icons
     #[[params.about.alt.skills]]
@@ -139,30 +141,30 @@ theme = "minimal-black"
 
   # Hero Section Configuration
   [params.hero]
-    badge = "ASIR Student"
-    title = "Hey, I'm Joel Rovira"
-    role = "IT & Cybersecurity Student"
-    summary = "A simple page to present myself and some projects"
+    badge = "Estudiante de ASIR"
+    title = "Hola, soy Joel Rovira"
+    role = "Estudiante de informática y ciberseguridad"
+    summary = "Una página sencilla para presentarme y mostrar algunos de mis proyectos."
     avatar = "images/avatar.png"  # Optional: 400x400px recommended
     location = "Barcelona, España"
-    focus = "Currently focused on cybersecurity, Linux and networking."
+    focus = "Actualmente centrado en ciberseguridad, Linux y redes."
     available = true
-    availableLabel = "Available for work"
+    availableLabel = "Disponible para trabajar"
 
-    nowLabel = "Quick Facts"
-    nowIntro = "Right now I'm mainly:"
+    nowLabel = "Sobre mi actualidad"
+    nowIntro = "Ahora mismo me centro en:"
     now = [
-      "Learning cybersecurity and pentesting",
-      "Building personal projects and labs",
-      "Improving my Linux and networking skills"
+      "Aprender ciberseguridad y pentesting",
+      "Crear proyectos personales y laboratorios",
+      "Mejorar mis conocimientos de Linux y redes"
     ]
 
     [params.hero.primary]
-      label = "View Projects"
+      label = "Ver proyectos"
       href = "/projects/"
 
     [params.hero.secondary]
-      label = "Read the WriteUps"
+      label = "Leer los writeups"
       href = "/writeups/"
 
   # Icon Libraries
@@ -185,55 +187,6 @@ theme = "minimal-black"
     label = "Email"
     url = "mailto:joelrovira20@gmail.com"
     icon = "fa-regular fa-envelope"
-
-# Navigation Menu
-[menu]
-  [[menu.main]]
-    name = "Home"
-    pageRef = "/"
-    url = "/"
-    weight = 1
-    identifier = "home"
-    [menu.main.params]
-      icon = "fa-solid fa-house"
-
-  [[menu.main]]
-    name = "About"
-    pageRef = "about"
-    url = "/About/"
-    weight = 2
-    identifier = "about"
-    [menu.main.params]
-      icon = "fa-regular fa-user"
-
-  [[menu.main]]
-    name = "Projects"
-    pageRef = "projects"
-    url = "/projects/"
-    weight = 3
-    identifier = "projects"
-    [menu.main.params]
-      icon = "fa-regular fa-folder-open"
-
-  [[menu.main]]
-    name = "Write Up's"
-    pageRef = "WriteUps"
-    url = "/WriteUps/"
-    weight = 4
-    identifier = "writeups"
-    [menu.main.params]
-      icon = "fa-solid fa-flask"
-
-  #[[menu.main]]
-  #  name = "Blog"
-  #  pageRef = "blog"
-  #  url = "/blog/"
-  #  weight = 4
-  #  identifier = "blog"
-  #  [menu.main.params]
-  #    icon = "fa-regular fa-note-sticky"
-
-
 
 # Markup Configuration
 [markup]
@@ -285,3 +238,187 @@ theme = "minimal-black"
 [privacy]
   [privacy.youtube]
     privacyEnhanced = true
+
+# Idiomas: castellano en /, inglés en /en/.
+[languages.es]
+  languageName = "Castellano"
+  languageCode = "es"
+  weight = 1
+
+[languages.en]
+  languageName = "English"
+  languageCode = "en"
+  weight = 2
+
+  [languages.en.params]
+    description = "ASIR student learning cybersecurity"
+    projectsIntro = "A selection of my projects."
+
+  [languages.en.params.home]
+    sections = ["hero", "now", "tech-marquee", "projects"]#, "posts"]
+    showNowSection = true
+    showFeaturedProjects = true
+    showLatestPosts = true
+    featuredProjectsLimit = 3
+    latestPostsLimit = 3
+    projectsTitle = "Projects"
+    projectsSubtitle = ""
+    blogTitle = "Latest Writing"
+    blogSubtitle = ""
+    techMarqueeLabel = "Technologies I work with"
+
+    # Technology Stack Display
+  [[languages.en.params.home.tech]]
+      label = "Linux"
+      icon = "devicon-linux-plain"
+
+    [[languages.en.params.home.tech]]
+      label = "Docker"
+      icon = "devicon-docker-plain"
+
+    [[languages.en.params.home.tech]]
+      label = "Git"
+      icon = "devicon-git-plain"
+
+    [[languages.en.params.home.tech]]
+      label = "Debian"
+      icon = "devicon-debian-plain"
+
+    [[languages.en.params.home.tech]]
+      label = "Arch"
+      icon = "devicon-archlinux-plain"
+
+    [[languages.en.params.home.tech]]
+      label = "GitHub"
+      icon = "devicon-github-original"
+
+    [[languages.en.params.home.techReverse]]
+      label = "Python"
+      icon = "devicon-python-plain"
+
+    [[languages.en.params.home.techReverse]]
+      label = "Bash"
+      icon = "devicon-bash-plain"
+
+    [[languages.en.params.home.techReverse]]
+      label = "Markdown"
+      icon = "devicon-markdown-original"
+
+    [[languages.en.params.home.techReverse]]
+      label = "HTML"
+      icon = "devicon-html5-plain"
+
+    [[languages.en.params.home.techReverse]]
+      label = "CSS"
+      icon = "devicon-css3-plain"
+
+  [languages.en.params.hero]
+    avatar = "images/avatar.png"
+    available = true
+    badge = "ASIR Student"
+    title = "Hey, I'm Joel Rovira"
+    role = "IT & Cybersecurity Student"
+    summary = "A simple page to present myself and some projects."
+    location = "Barcelona, Spain"
+    focus = "Currently focused on cybersecurity, Linux and networking."
+    availableLabel = "Available for work"
+    nowLabel = "Quick Facts"
+    nowIntro = "Right now I'm mainly:"
+    now = [
+      "Learning cybersecurity and pentesting",
+      "Building personal projects and labs",
+      "Improving my Linux and networking skills"
+    ]
+
+    [languages.en.params.hero.primary]
+      label = "View projects"
+      href = "/projects/"
+
+    [languages.en.params.hero.secondary]
+      label = "Read the writeups"
+      href = "/writeups/"
+
+  [[languages.en.params.about.alt.stats]]
+    value = "ASIR"
+    label = "Studies"
+
+  [[languages.en.params.about.alt.stats]]
+    value = "Linux"
+    label = "Daily Environment"
+
+  [[languages.en.params.about.alt.stats]]
+    value = "Cybersecurity"
+    label = "Main Interest"
+
+# Menús de cada idioma. pageRef apunta a la página traducida.
+  [[languages.es.menu.main]]
+    name = "Inicio"
+    pageRef = "/"
+    url = "/"
+    weight = 1
+    identifier = "home"
+    [languages.es.menu.main.params]
+      icon = "fa-solid fa-house"
+
+  [[languages.es.menu.main]]
+    name = "Sobre mí"
+    pageRef = "/about"
+    url = "/about/"
+    weight = 2
+    identifier = "about"
+    [languages.es.menu.main.params]
+      icon = "fa-regular fa-user"
+
+  [[languages.es.menu.main]]
+    name = "Proyectos"
+    pageRef = "/projects"
+    url = "/projects/"
+    weight = 3
+    identifier = "projects"
+    [languages.es.menu.main.params]
+      icon = "fa-regular fa-folder-open"
+
+  [[languages.es.menu.main]]
+    name = "Writeups"
+    pageRef = "/writeups"
+    url = "/writeups/"
+    weight = 4
+    identifier = "writeups"
+    [languages.es.menu.main.params]
+      icon = "fa-solid fa-flask"
+
+  [[languages.en.menu.main]]
+    name = "Home"
+    pageRef = "/"
+    url = "/en/"
+    weight = 1
+    identifier = "home"
+    [languages.en.menu.main.params]
+      icon = "fa-solid fa-house"
+
+  [[languages.en.menu.main]]
+    name = "About"
+    pageRef = "/about"
+    url = "/en/about/"
+    weight = 2
+    identifier = "about"
+    [languages.en.menu.main.params]
+      icon = "fa-regular fa-user"
+
+  [[languages.en.menu.main]]
+    name = "Projects"
+    pageRef = "/projects"
+    url = "/en/projects/"
+    weight = 3
+    identifier = "projects"
+    [languages.en.menu.main.params]
+      icon = "fa-regular fa-folder-open"
+
+  [[languages.en.menu.main]]
+    name = "Writeups"
+    pageRef = "/writeups"
+    url = "/en/writeups/"
+    weight = 4
+    identifier = "writeups"
+    [languages.en.menu.main.params]
+      icon = "fa-solid fa-flask"
