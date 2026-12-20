@@ -10,9 +10,16 @@
 		
 		
 		
-			<lastBuildDate>Mon, 14 Dec 2026 00:00:00 +0000</lastBuildDate>
+			<lastBuildDate>Sun, 20 Dec 2026 00:00:00 +0000</lastBuildDate>
 		
 			<atom:link href="http://localhost:1313/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>Bounty Hacker</title>
+				<link>http://localhost:1313/writeups/thm/bountyhacker/</link>
+				<pubDate>Sun, 20 Dec 2026 00:00:00 +0000</pubDate>
+				<guid>http://localhost:1313/writeups/thm/bountyhacker/</guid>
+				<description>&lt;h1 id=&#34;objective&#34;&gt;&#xA;  &lt;a href=&#34;#objective&#34; class=&#34;md-heading-anchor&#34;&gt;&#xA;    Objective&#xA;  &lt;/a&gt;&#xA;&lt;/h1&gt;&#xA;&lt;p&gt;The objective is to gain access to the machine using the information exposed through the FTP service and obtain root privileges by taking advantage of an insecure sudo configuration.&lt;/p&gt;&#xA;&lt;h2 id=&#34;skills&#34;&gt;&#xA;  &lt;a href=&#34;#skills&#34; class=&#34;md-heading-anchor&#34;&gt;&#xA;    Skills&#xA;  &lt;/a&gt;&#xA;&lt;/h2&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;Port enumeration.&lt;/li&gt;&#xA;&lt;li&gt;Anonymous FTP enumeration.&lt;/li&gt;&#xA;&lt;li&gt;Credential discovery.&lt;/li&gt;&#xA;&lt;li&gt;SSH brute force using Hydra.&lt;/li&gt;&#xA;&lt;li&gt;Linux file system enumeration.&lt;/li&gt;&#xA;&lt;li&gt;Privilege escalation through sudo.&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;hr&gt;&#xA;&lt;h1 id=&#34;1-reconnaissance&#34;&gt;&#xA;  &lt;a href=&#34;#1-reconnaissance&#34; class=&#34;md-heading-anchor&#34;&gt;&#xA;    1. Reconnaissance&#xA;  &lt;/a&gt;&#xA;&lt;/h1&gt;&#xA;&lt;h2 id=&#34;port-scanning&#34;&gt;&#xA;  &lt;a href=&#34;#port-scanning&#34; class=&#34;md-heading-anchor&#34;&gt;&#xA;    Port scanning&#xA;  &lt;/a&gt;&#xA;&lt;/h2&gt;&#xA;&lt;p&gt;We perform an Nmap scan against the identified ports to obtain information about the available services and their versions.&lt;/p&gt;</description>
+			</item>
 			<item>
 				<title>Pickle Rick</title>
 				<link>http://localhost:1313/writeups/thm/picklerick/</link>
